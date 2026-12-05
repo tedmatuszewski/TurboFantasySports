@@ -15,13 +15,17 @@
 
 ## Decisions, constraints & rationale
 
-- Project root originally had no runnable app; preview failed because root-level `npm install` didn't cover the `client/` app.
-- Added a root-level package/startup that forwards to the client app so the preview boots the Vue dev server from `client/`.
-- Dev server host settings were opened up to accept the preview's host so the preview browser can connect.
-- Client dependencies must be installed inside `client/` (dev server included); root install alone is insufficient.
-- Full build verified passing after setup.
+- Project root originally had no runnable app; preview fails because root-level `npm install` doesn't cover the `client/` app.
+- Root-level package/startup forwards to the client app so the preview boots the Vue dev server from `client/` (port 3000).
+- Dev server host settings opened up to accept the preview's host.
+- Client dependencies must be installed inside `client/`; root install alone is insufficient.
+- **Environment resets wipe `client/` dependencies between sessions** — reinstalling once isn't enough. Startup script now self-heals: checks for missing dependencies and auto-installs them on each preview start.
+- Removed an auto-install step from root install (was failing with an odd exit code); on-demand install in startup script is the relied-upon path.
+- Full build verified passing after setup; dev server verified serving HTTP 200.
+- Note: dev-server start commands time out normally because the server keeps running — not an error.
 
 ## Open questions & assumptions
 
-- Assume root forwarding package persists; earlier attempt was lost to an interruption and had to be recreated.
-- If preview still errors, a refresh may be needed after first dependency install — confirm preview works for the user.
+- Unconfirmed whether the preview now loads for the user (fix applied but user hasn't confirmed; asked to refresh).
+- Assume root forwarding package persists; earlier attempts were lost to interruptions/environment resets and had to be recreated.
+- Startup self-heal script is new — monitor that it reliably catches dependency wipes on future preview starts.

@@ -15,16 +15,16 @@ public class ProcessEntryListHelper
     public bool TryUpdateStatistics(RiderRow entry)
     {
         var localEntry = entry;
-        var entity = this.Riders.FirstOrDefault(t => t.RowKey == localEntry.RowKey);
+        var entity = this.Riders.FirstOrDefault(t => t.Rider == localEntry.Rider);
 
         if(entity == null)
         {
             return false;
         }
 
-        var riderOutcomes = this.Outcomes.Where(t => t.Rider == entry.RowKey).ToList();
+        var riderOutcomes = this.Outcomes.Where(t => t.Rider == entry.Rider).ToList();
 
-        entry.Entries = Entries.Count(t => t.Rider == entry.RowKey) + 1;
+        entry.Entries = Entries.Count(t => t.Rider == entry.Rider) + 1;
         entry.TotalPoints = riderOutcomes.Sum(t => t.Points);
         entry.TotalPlaces = riderOutcomes.Sum(t => t.Place);
         entry.Wins = riderOutcomes.Count(t => t.Place == 1);
@@ -35,6 +35,7 @@ public class ProcessEntryListHelper
         entry.AveragePoints = entry.TotalOutcomes > 0 ? Math.Round((double)entry.TotalPoints / (double)entry.TotalOutcomes, 2) : 0;
         entry.AveragePlace = entry.TotalOutcomes > 0 ? Math.Round((double)entry.TotalPlaces / (double)entry.TotalOutcomes, 2) : 0;
         entry.PartitionKey = entity.PartitionKey;
+        entry.RowKey = entity.RowKey;
 
         if (entry.Class.Contains("showdown"))
         {

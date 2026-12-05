@@ -1,18 +1,29 @@
-import { TableClient } from "@azure/data-tables";
-import Result from '../../models/Result';
-import credential from '../credential';
 import { defineStore } from 'pinia';
+import Result from '../../models/Result';
 import config from '../../config';
+import supabase from '../supabase';
 
-// https://learn.microsoft.com/en-us/javascript/api/overview/azure/data-tables-readme?view=azure-node-latest
 const table = "Results";
-const client = new TableClient(config.storageAccount, table, credential);
+const tableName = "results";
+
+function fromRow(row) {
+    return new Result({
+        rowKey: row.id,
+        partitionKey: row.partition_key,
+        Rider: row.rider,
+        Race: row.race,
+        League: row.league,
+        Member: row.member,
+        Points: row.points,
+        Place: row.place
+    });
+}
 
 export default defineStore(table, {
     state: () => ({
         data: []
     }),
-    getters: { 
+    getters: {
         getByLeague2: (state) => {
             return (league) => state.data.filter(x => x.League === league);
         },
@@ -24,35 +35,33 @@ export default defineStore(table, {
         }
     },
     actions: {
-        async fillData(){
-            this.data.length = 0;
+        async fillData() {
+            const { data, error } = await supabase
+                .from(tableName)
+                .select('*')
+                .eq('partition_key', config.partitionKey);
 
-            const entitiesIter = client.listEntities({
-                queryOptions: {
-                    filter: `PartitionKey eq '${config.partitionKey}'`
-                }
-            });
-            
-            for await (const entity of entitiesIter) {
-                this.data.push(new Result(entity));
+            if (error) {
+                console.error(`${table} fillData failed:`, error);
+                return this.data;
             }
 
+            this.data = data.map(fromRow);
             return this.data;
         },
-        async getByPartitionLeague(partition, league){
-            let result = [];
+        async getByPartitionLeague(partition, league) {
+            const { data, error } = await supabase
+                .from(tableName)
+                .select('*')
+                .eq('partition_key', partition)
+                .eq('league', league);
 
-            const entitiesIter = client.listEntities({
-                queryOptions: {
-                    filter: `PartitionKey eq '${partition}' and League eq '${league}'`
-                }
-            });
-            
-            for await (const entity of entitiesIter) {
-                result.push(new Result(entity));
+            if (error) {
+                console.error(`${table} getByPartitionLeague failed:`, error);
+                return [];
             }
 
-            return result;
+            return data.map(fromRow);
         }
     }
-  });
+});

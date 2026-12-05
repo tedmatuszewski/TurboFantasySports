@@ -1,116 +1,121 @@
-using System.Security.Cryptography.X509Certificates;
-using Azure;
-using Azure.Data.Tables;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
 using jobs.Models;
-using Microsoft.Extensions.Logging;
-using TurboFantasySports;
 
 public class StorageContext
 {
-    string partition = "2";
-    string accountName = "tedpersonalwebsite";
-    string storageAccountKey = "fVAszloqYcVBsKrqpzKOgdnYeInUZCHsX6bIU1l5h5oJ86oyMZzl159Q9o5Xuk4fWB97TQkK02Yv+ASt4/Zw3A==";
-    string storageUri;
-    TableClient resultsClient;
-    TableClient teamsClient;
-    TableClient racesClient;
-    TableClient outcomesClient;
-    TableClient ridersClient;
-    TableClient entriesClient;
+    // The jobs read/write shared, intentionally public data (no per-user auth),
+    // so they authenticate with the anon key; RLS allows anon CRUD.
+    private readonly string partition = "2";
+    private readonly string supabaseUrl;
+    private readonly string supabaseAnonKey;
+    private readonly HttpClient http;
+    private readonly JsonSerializerOptions jsonOptions = new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
+    };
     private readonly ILogger _logger;
-    
+
     public StorageContext(ILogger logger)
     {
         _logger = logger;
-        storageUri = $"https://{accountName}.table.core.windows.net";
-        var credential = new TableSharedKeyCredential(accountName, storageAccountKey);
-        resultsClient = new TableClient(new Uri(storageUri), "Results", credential);
-        teamsClient = new TableClient(new Uri(storageUri), "Teams", credential);
-        racesClient = new TableClient(new Uri(storageUri), "Races", credential);
-        outcomesClient = new TableClient(new Uri(storageUri), "Outcomes", credential);
-        ridersClient = new TableClient(new Uri(storageUri), "Riders", credential);
-        entriesClient = new TableClient(new Uri(storageUri), "Entries", credential);
+        supabaseUrl = Environment.GetEnvironmentVariable("SUPABASE_URL")
+            ?? throw new InvalidOperationException("SUPABASE_URL is not set");
+        supabaseAnonKey = Environment.GetEnvironmentVariable("SUPABASE_ANON_KEY")
+            ?? throw new InvalidOperationException("SUPABASE_ANON_KEY is not set");
+
+        http = new HttpClient();
+        http.BaseAddress = new Uri($"{supabaseUrl}/rest/v1/");
+        http.DefaultRequestHeaders.Add("apikey", supabaseAnonKey);
+        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", supabaseAnonKey);
+        http.DefaultRequestHeaders.Add("Prefer", "return=representation");
     }
 
-    public RaceModel GetNextRace()
+    private async Task<List<T>> Query<T>(string table, string? filter, string? order)
     {
-        var entity = racesClient.Query<TableEntity>($"PartitionKey eq '{partition}'")
-                .Where(t => DateTime.Parse(t.GetString("Date")) > DateTime.Now)
-                .OrderBy(t => DateTime.Parse(t.GetString("Date")))
-                .FirstOrDefault();
-
-        return new RaceModel(entity);
+        var url = $"?select=*" + (filter != null ? $"&{filter}" : "") + (order != null ? $"&order={order}" : "");
+        var response = await http.GetAsync(url);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<T>>(jsonOptions) ?? new List<T>();
     }
 
-    public RaceModel GetLastRace()
+    private async Task Insert(string table, object row)
     {
-        var entity = racesClient.Query<TableEntity>($"PartitionKey eq '{partition}'")
-                .Where(t => DateTime.Parse(t.GetString("Date")) < DateTime.Now)
-                .OrderBy(t => DateTime.Parse(t.GetString("Date")))
-                .LastOrDefault();
-
-        return new RaceModel(entity);
+        var response = await http.PostAsync(table, JsonContent.Create(row, options: jsonOptions));
+        response.EnsureSuccessStatusCode();
     }
 
-    public RaceModel GetRace(string key)
+    private async Task Update(string table, object row, string filter)
     {
-        var entity = racesClient.Query<TableEntity>($"PartitionKey eq '{partition}'")
-                    .Where(e => e.GetString("Racerx") == key)
-                    .FirstOrDefault();
-
-        return new RaceModel(entity);
+        var request = new HttpRequestMessage(HttpMethod.MethodPatch, $"?{filter}")
+        {
+            Content = JsonContent.Create(row, options: jsonOptions)
+        };
+        var response = await http.SendAsync(request);
+        response.EnsureSuccessStatusCode();
     }
 
-    public List<OutcomeModel> GetOutcomes()
+    public async Task<RaceModel?> GetNextRace()
     {
-        var outcomes = outcomesClient.Query<TableEntity>($"PartitionKey eq '{partition}'").ToList().ConvertAll(e => new OutcomeModel(e));
-        
-        return outcomes;
+        var races = await Query<RaceModel>("races", $"partition_key=eq.{partition}&date=gt.{DateTime.UtcNow:yyyy-MM-ddTHH:mm:sszzz}", "date.asc");
+        return races.FirstOrDefault();
     }
 
-    public void CreateOutcome(OutcomeModel row)
+    public async Task<RaceModel?> GetLastRace()
     {
-        outcomesClient.AddEntity(row.ToTableEntity());
+        var races = await Query<RaceModel>("races", $"partition_key=eq.{partition}&date=lt.{DateTime.UtcNow:yyyy-MM-ddTHH:mm:sszzz}", "date.desc");
+        return races.FirstOrDefault();
     }
 
-    public List<RiderRow> GetRiders()
+    public async Task<RaceModel?> GetRace(string key)
     {
-        var data = ridersClient.Query<TableEntity>().ToList().ConvertAll(e => new RiderRow(e));
-
-        return data;
+        var races = await Query<RaceModel>("races", $"partition_key=eq.{partition}&racerx=eq.{key}");
+        return races.FirstOrDefault();
     }
 
-    public void CreateRider(RiderRow row)
+    public async Task<List<OutcomeModel>> GetOutcomes()
     {
-        ridersClient.AddEntity(row.ToTableEntity());
+        return await Query<OutcomeModel>("outcomes", $"partition_key=eq.{partition}", null);
     }
 
-    public void UpdateRider(RiderRow row)
+    public async Task CreateOutcome(OutcomeModel row)
     {
-        ridersClient.UpdateEntity(row.ToTableEntity(), ETag.All);
+        await Insert("outcomes", row.ToSupabaseRow());
     }
 
-    public List<EntryRow> GetEntries()
+    public async Task<List<RiderRow>> GetRiders()
     {
-        var data = entriesClient.Query<TableEntity>($"PartitionKey eq '{partition}'").ToList().ConvertAll(e => new EntryRow(e));
-
-        return data;
+        return await Query<RiderRow>("riders", null, null);
     }
 
-    public List<TeamRow> GetTeams()
+    public async Task CreateRider(RiderRow row)
     {
-        var data = teamsClient.Query<TableEntity>($"PartitionKey eq '{partition}'").ToList().ConvertAll(e => new TeamRow(e));
-
-        return data;
+        await Insert("riders", row.ToSupabaseRow());
     }
 
-    public void CreateEntry(EntryRow row)
+    public async Task UpdateRider(RiderRow row)
     {
-        entriesClient.AddEntity(row.ToTableEntity());
+        await Update("riders", row.ToSupabaseRow(), $"rider=eq.{row.Rider}");
     }
 
-    public void CreateResult(ResultRow row)
+    public async Task<List<EntryRow>> GetEntries()
     {
-        resultsClient.AddEntity(row.ToTableEntity());
+        return await Query<EntryRow>("entries", $"partition_key=eq.{partition}", null);
+    }
+
+    public async Task<List<TeamRow>> GetTeams()
+    {
+        return await Query<TeamRow>("teams", $"partition_key=eq.{partition}", null);
+    }
+
+    public async Task CreateEntry(EntryRow row)
+    {
+        await Insert("entries", row.ToSupabaseRow());
+    }
+
+    public async Task CreateResult(ResultRow row)
+    {
+        await Insert("results", row.ToSupabaseRow());
     }
 }

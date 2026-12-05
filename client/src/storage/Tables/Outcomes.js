@@ -1,38 +1,46 @@
 import { defineStore } from 'pinia';
-import { TableClient } from "@azure/data-tables";
 import Outcome from '../../models/Outcome';
-import credential from '../credential';
 import config from '../../config';
+import supabase from '../supabase';
 
-// https://learn.microsoft.com/en-us/javascript/api/overview/azure/data-tables-readme?view=azure-node-latest
 const table = "Outcomes";
-const client = new TableClient(config.storageAccount, table, credential);
+const tableName = "outcomes";
+
+function fromRow(row) {
+    return new Outcome({
+        rowKey: row.id,
+        partitionKey: row.partition_key,
+        Rider: row.rider,
+        Race: row.race,
+        Points: row.points,
+        Place: row.place
+    });
+}
 
 export default defineStore(table, {
     state: () => ({
         data: [],
     }),
-    getters: { 
+    getters: {
         count: (state) => {
             const uniqueKeys = new Set(state.data.map(o => o.Race));
-            
+
             return uniqueKeys.size;
         },
     },
     actions: {
         async fillData() {
-            this.data.length = 0;
+            const { data, error } = await supabase
+                .from(tableName)
+                .select('*')
+                .eq('partition_key', config.partitionKey);
 
-            const entitiesIter = client.listEntities({
-                queryOptions: {
-                    filter: `PartitionKey eq '${config.partitionKey}'`
-                }
-            });
-
-            for await (const entity of entitiesIter) {
-                this.data.push(new Outcome(entity));
+            if (error) {
+                console.error(`${table} fillData failed:`, error);
+                return this.data;
             }
-    
+
+            this.data = data.map(fromRow);
             return this.data;
         },
         getByRider(rider) {
@@ -40,4 +48,4 @@ export default defineStore(table, {
                 .filter(o => o.Rider === rider);
         }
     }
-  });
+});

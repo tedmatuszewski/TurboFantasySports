@@ -1,28 +1,18 @@
-using System;
-using Azure.Data.Tables;
+using System.Text.Json.Serialization;
 
 namespace jobs.Models;
 
 public class TeamRow : Base
 {
-    public TeamRow()
-    {
-        
-    }
+    [JsonPropertyName("league")]
+    public string League { get; set; } = string.Empty;
 
-    public TeamRow(TableEntity entity): base(entity)
-    {
-        this.League = entity.GetString("League");
-        this.Member = entity.GetString("Member");
-        this.Rider = entity.GetString("Rider");
-        this.IsBench = entity.GetBoolean("IsBench") ?? false;
-    }
+    [JsonPropertyName("member")]
+    public string Member { get; set; } = string.Empty;
 
-    public string League { get; set; }
+    [JsonPropertyName("rider")]
+    public string Rider { get; set; } = string.Empty;
 
-    public string Member { get; set; }
-
-    public string Rider { get; set; }
-
+    [JsonPropertyName("is_bench")]
     public bool IsBench { get; set; }
 }

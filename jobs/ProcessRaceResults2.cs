@@ -21,20 +21,26 @@ namespace TFS
         }
 
         [Function("ProcessRaceResults2")]
-        public void Run([TimerTrigger("0 0 12 * * 1")] TimerInfo myTimer)
+        public async Task Run([TimerTrigger("0 0 12 * * 1")] TimerInfo myTimer)
         {
-            var race =_storageContext.GetLastRace();
-            _logger.LogInformation($"Found race {race.Name}");
+            var race = await _storageContext.GetLastRace();
+            _logger.LogInformation($"Found race {race?.Name}");
+
+            if (race == null)
+            {
+                _logger.LogInformation("No past race found; nothing to process.");
+                return;
+            }
 
             var links = _racerXContext.GetRaceResultLinks(race.Racerx);
             _logger.LogInformation($"Found {links.Count} links for race results");
 
-            var teams = _storageContext.GetTeams().Where(r => r.IsBench == false).ToList();
+            var teams = (await _storageContext.GetTeams()).Where(r => r.IsBench == false).ToList();
             _logger.LogInformation($"Found {teams.Count} teams");
 
             var outcomes = new List<OutcomeModel>();
-            
-            foreach(var link in links) 
+
+            foreach(var link in links)
             {
                 var list = _racerXContext.GetResultList(link.Href, race.RowKey);
                 _logger.LogInformation($"Found {list.Count} results for {link.Class}");
@@ -47,7 +53,7 @@ namespace TFS
             foreach(var outcome in outcomes)
             {
                 _logger.LogInformation($"Creating outcome for {outcome.Race}, {outcome.Place}, {outcome.Rider}");
-                _storageContext.CreateOutcome(outcome);
+                await _storageContext.CreateOutcome(outcome);
             }
 
             foreach(var team in teams)
@@ -64,9 +70,9 @@ namespace TFS
                 result.Points = outcome?.Points ?? 0;
                 result.Rider = team.Rider;
 
-                _storageContext.CreateResult(result);
+                await _storageContext.CreateResult(result);
             }
-            
+
             if (myTimer.ScheduleStatus is not null)
             {
                 _logger.LogInformation($"Next timer schedule at: {myTimer.ScheduleStatus.Next}");

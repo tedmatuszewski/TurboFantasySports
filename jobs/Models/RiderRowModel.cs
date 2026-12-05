@@ -1,75 +1,79 @@
-using Azure.Data.Tables;
+using System.Text.Json.Serialization;
 
 namespace jobs.Models;
 
 public class RiderRow : Base
 {
-    public RiderRow()
-    {
-        this.PartitionKey = "1";
-    }
+    // Riders are identified by their RacerX slug (the `rider` column), not the uuid id.
+    [JsonPropertyName("rider")]
+    public string? Rider { get; set; }
 
-    public RiderRow(TableEntity entity)
-    { 
-        this.RowKey = entity.RowKey;
-        this.PartitionKey = entity.PartitionKey;
-        this.Number = entity.GetInt32("Number") ?? 0;
-        this.Rider = entity.GetString("Rider") ?? string.Empty;
-        this.ImageUrl = entity.GetString("ImageUrl") ?? string.Empty;
-        this.Injury = entity.GetString("Injury") ?? string.Empty;
-        this.Name = entity.GetString("Name") ?? string.Empty;
-        this.Class = entity.GetString("Class") ?? string.Empty;
-        this.Entries = entity.GetInt32("Entries") ?? 1;
-        this.AveragePlace = entity.GetDouble("AveragePlace");
-        this.AveragePoints = entity.GetDouble("AveragePoints");
-        this.Podiums = entity.GetInt32("Podiums");
-        this.TopFives = entity.GetInt32("TopFives");
-        this.TopTens = entity.GetInt32("TopTens");
-        this.TotalOutcomes = entity.GetInt32("TotalOutcomes") ??0;
-        this.TotalPlaces = entity.GetInt32("TotalPlaces") ?? 0;
-        this.TotalPoints = entity.GetInt32("TotalPoints") ?? 0;
-        this.Wins = entity.GetInt32("Wins");
-    }
-    
-    public int? Number {get; set; }
-    public string? Rider {get; set; }
-    public string? ImageUrl {get; set; }
-    public string? Injury {get; set; }
+    [JsonPropertyName("number")]
+    public int? Number { get; set; }
+
+    [JsonPropertyName("image_url")]
+    public string? ImageUrl { get; set; }
+
+    [JsonPropertyName("injury")]
+    public string? Injury { get; set; }
+
+    [JsonPropertyName("name")]
     public string? Name { get; set; }
-    public string? Class {get; set;}
-    public int Entries {get; set;} =1;
-    public double? AveragePlace {get;set;}
-    public double? AveragePoints {get;set;}
-    public int? Podiums {get;set;}
-    public int? TopFives {get;set;}
-    public int? TopTens {get;set;}
-    public int TotalOutcomes {get;set;}
-    public int TotalPlaces {get;set;}
-    public int TotalPoints {get;set;}
-    public int? Wins {get;set;}
 
-    public TableEntity ToTableEntity()
+    [JsonPropertyName("class")]
+    public string? Class { get; set; }
+
+    [JsonPropertyName("entries")]
+    public int Entries { get; set; } = 1;
+
+    [JsonPropertyName("average_place")]
+    public double? AveragePlace { get; set; }
+
+    [JsonPropertyName("average_points")]
+    public double? AveragePoints { get; set; }
+
+    [JsonPropertyName("podiums")]
+    public int? Podiums { get; set; }
+
+    [JsonPropertyName("top_fives")]
+    public int? TopFives { get; set; }
+
+    [JsonPropertyName("top_tens")]
+    public int? TopTens { get; set; }
+
+    [JsonPropertyName("total_outcomes")]
+    public int TotalOutcomes { get; set; }
+
+    [JsonPropertyName("total_places")]
+    public int TotalPlaces { get; set; }
+
+    [JsonPropertyName("total_points")]
+    public int TotalPoints { get; set; }
+
+    [JsonPropertyName("wins")]
+    public int? Wins { get; set; }
+
+    public Dictionary<string, object?> ToSupabaseRow()
     {
-        var entity = new TableEntity(this.PartitionKey, this.RowKey)
+        return new Dictionary<string, object?>
         {
-            { "Number", this.Number },
-            { "Rider", this.Rider },
-            { "ImageUrl", this.ImageUrl },
-            { "Injury", this.Injury },
-            { "Name", this.Name },
-            { "Class", this.Class },
-            { "Entries", this.Entries },
-            { "AveragePlace", this.AveragePlace },
-            { "AveragePoints", this.AveragePoints },
-            { "Podiums", this.Podiums },
-            { "TopFives", this.TopFives },
-            { "TopTens", this.TopTens },
-            { "TotalOutcomes", this.TotalOutcomes },
-            { "TotalPlaces", this.TotalPlaces },
-            { "TotalPoints", this.TotalPoints },
-            { "Wins", this.Wins }
+            { "partition_key", this.PartitionKey },
+            { "rider", this.Rider },
+            { "number", this.Number },
+            { "image_url", this.ImageUrl },
+            { "injury", this.Injury },
+            { "name", this.Name },
+            { "class", this.Class },
+            { "entries", this.Entries },
+            { "average_place", this.AveragePlace },
+            { "average_points", this.AveragePoints },
+            { "podiums", this.Podiums },
+            { "top_fives", this.TopFives },
+            { "top_tens", this.TopTens },
+            { "total_outcomes", this.TotalOutcomes },
+            { "total_places", this.TotalPlaces },
+            { "total_points", this.TotalPoints },
+            { "wins", this.Wins }
         };
-
-        return entity;
     }
 }

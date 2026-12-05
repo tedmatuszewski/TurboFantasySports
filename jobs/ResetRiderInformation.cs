@@ -23,10 +23,10 @@ namespace TFS
         }
 
         [Function("ResetRiderInformation")]
-        public void Run([HttpTrigger] HttpRequestData req)
+        public async Task Run([HttpTrigger] HttpRequestData req)
         {
-            var riders = _storageContext.GetRiders();
-            
+            var riders = await _storageContext.GetRiders();
+
             foreach(var rider in riders)
             {
                 rider.AveragePoints = 0.0;
@@ -39,9 +39,9 @@ namespace TFS
                 rider.TotalPlaces = 0;
                 rider.Wins = 0;
                 rider.Entries = 0;
-                
+
                 _logger.LogInformation($"Updating rider {rider.Name}");
-                _storageContext.UpdateRider(rider);
+                await _storageContext.UpdateRider(rider);
             }
         }
     }

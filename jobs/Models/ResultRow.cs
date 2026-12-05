@@ -1,47 +1,38 @@
-using System;
-using Azure.Data.Tables;
+using System.Text.Json.Serialization;
 
 namespace jobs.Models;
 
 public class ResultRow : Base
 {
-    public ResultRow()
-    {
-        
-    }
+    [JsonPropertyName("league")]
+    public string League { get; set; } = string.Empty;
 
-    public ResultRow(TableEntity entity) : base(entity)
-    {
-        this.League = entity.GetString("League");
-        this.Member = entity.GetString("Member");
-        this.Race = entity.GetString("Race");
-        this.Place = entity.GetInt32("Place") ?? 0;
-        this.Points = entity.GetInt32("Points") ?? 0;
-        this.Rider = entity.GetString("Rider");
-    }
+    [JsonPropertyName("member")]
+    public string Member { get; set; } = string.Empty;
 
-    public string League { get; set; }
+    [JsonPropertyName("race")]
+    public string Race { get; set; } = string.Empty;
 
-    public string Member { get; set; }
-
-    public string Race { get; set; }
-
+    [JsonPropertyName("place")]
     public int Place { get; set; }
 
+    [JsonPropertyName("points")]
     public int Points { get; set; }
 
-    public string Rider { get; set; }
+    [JsonPropertyName("rider")]
+    public string Rider { get; set; } = string.Empty;
 
-    public TableEntity ToTableEntity() 
+    public Dictionary<string, object> ToSupabaseRow()
     {
-        return new TableEntity(this.PartitionKey, this.RowKey)
+        return new Dictionary<string, object>
         {
-            { "League", this.League },
-            { "Member", this.Member },
-            { "Place", this.Place },
-            { "Points", this.Points },
-            { "Rider", this.Rider },
-            { "Race", this.Race }
+            { "partition_key", this.PartitionKey },
+            { "league", this.League },
+            { "member", this.Member },
+            { "race", this.Race },
+            { "rider", this.Rider },
+            { "place", this.Place },
+            { "points", this.Points }
         };
     }
 }

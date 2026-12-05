@@ -1,20 +1,12 @@
-using System;
-using Azure.Data.Tables;
+using System.Text.Json.Serialization;
 
 namespace jobs.Models;
 
 public class Base
 {
-
-    public Base(TableEntity entity) 
-    { 
-        this.PartitionKey = entity.PartitionKey;
-        this.RowKey = entity.RowKey;
-    }
-
-    public Base() { }
-
+    [JsonPropertyName("partition_key")]
     public string PartitionKey { get; set; } = "2";
 
+    [JsonPropertyName("id")]
     public string RowKey { get; set; } = Guid.NewGuid().ToString();
 }

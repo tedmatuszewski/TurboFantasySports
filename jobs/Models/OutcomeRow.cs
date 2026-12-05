@@ -1,32 +1,21 @@
-using System;
-using Azure.Data.Tables;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
+using System.Text.Json.Serialization;
 
 namespace jobs.Models;
 
 public class OutcomeModel : Base
 {
-    public OutcomeModel()
-    {
-        
-    }
-
-    public OutcomeModel(TableEntity entity) : base(entity)
-    { 
-        this.Rider = entity.GetString("Rider") ?? string.Empty;
-        this.Race = entity.GetString("Race") ?? string.Empty;
-        this.Place = entity.GetInt32("Place") ?? 0;
-        //this.Points = entity.GetInt32("Points") ?? 0;
-    }
-
+    [JsonPropertyName("rider")]
     public string Rider { get; set; } = string.Empty;
 
+    [JsonPropertyName("race")]
     public string Race { get; set; } = string.Empty;
 
+    [JsonPropertyName("place")]
     public int Place { get; set; } = 0;
 
-    public int Points 
-    { 
+    [JsonPropertyName("points")]
+    public int Points
+    {
         get
         {
             switch (this.Place)
@@ -78,17 +67,16 @@ public class OutcomeModel : Base
             }
         }
     }
-    
-    public TableEntity ToTableEntity()
-    {
-        var entity = new TableEntity(this.PartitionKey, this.RowKey)
-        {
-            { "Rider", this.Rider },
-            { "Race", this.Race },
-            { "Place", this.Place },
-            { "Points", this.Points }
-        };
 
-        return entity;
+    public Dictionary<string, object> ToSupabaseRow()
+    {
+        return new Dictionary<string, object>
+        {
+            { "partition_key", this.PartitionKey },
+            { "rider", this.Rider },
+            { "race", this.Race },
+            { "place", this.Place },
+            { "points", this.Points }
+        };
     }
 }

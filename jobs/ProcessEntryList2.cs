@@ -3,7 +3,6 @@ using jobs.Models;
 using jobs.RacerX;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
-using TurboFantasySports;
 
 namespace TFS
 {
@@ -23,38 +22,45 @@ namespace TFS
         }
 
         [Function("ProcessEntryList2")]
-        public void Run([TimerTrigger("0 0 12 * * 4")] TimerInfo myTimer)
+        public async Task Run([TimerTrigger("0 0 12 * * 4")] TimerInfo myTimer)
         {
             var helper = new ProcessEntryListHelper();
             var entries = new List<RiderRow>();
 
-            helper.Race = _storageContext.GetNextRace();
-            helper.Outcomes = _storageContext.GetOutcomes();
-            helper.Riders = _storageContext.GetRiders();
-            helper.Entries = _storageContext.GetEntries();
+            helper.Race = await _storageContext.GetNextRace();
+
+            if (helper.Race == null)
+            {
+                _logger.LogInformation("No upcoming race found; nothing to process.");
+                return;
+            }
+
+            helper.Outcomes = await _storageContext.GetOutcomes();
+            helper.Riders = await _storageContext.GetRiders();
+            helper.Entries = await _storageContext.GetEntries();
 
             var links = _racerXContext.GetEntryListLinks(helper.Race.Racerx);
-            
-            foreach(var link in links) 
+
+            foreach(var link in links)
             {
                 var list = _racerXContext.GetEntryList(link.Href, link.Class);
 
                 entries.AddRange(list);
             }
 
-            entries.ForEach(entry =>
+            foreach(var entry in entries)
             {
-                _storageContext.CreateEntry(new EntryRow(helper.Race.RowKey, entry.RowKey, entry.Class));
+                await _storageContext.CreateEntry(new EntryRow(helper.Race.RowKey, entry.RowKey, entry.Class));
 
-                if(helper.TryUpdateStatistics(entry)) 
+                if(helper.TryUpdateStatistics(entry))
                 {
-                    _storageContext.UpdateRider(entry);
+                    await _storageContext.UpdateRider(entry);
                 }
-                else 
+                else
                 {
-                    _storageContext.CreateRider(entry);
+                    await _storageContext.CreateRider(entry);
                 }
-            });
+            }
         }
     }
 }

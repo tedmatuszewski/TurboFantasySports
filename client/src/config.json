@@ -9,6 +9,10 @@
         "clientId": "gxQ3VNcGLct7Pb0lGA8I8kfvAgKZQNr0"
     },
     "storageAccount": "https://tedpersonalwebsite.table.core.windows.net",
+    "supabase": {
+        "url": "https://zqxwdbbzdkvyzlrvizdu.supabase.co",
+        "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxeHdkYmJ6ZGt2eXpscnZpemR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MjQ4ODAsImV4cCI6MjExMjAwMDg4MH0.XOEqs1le0UArgTS1buFdIIdyzje0ypxvvVSrKLzn75E"
+    },
     "appInsights": {
         "instrumentationKey": "InstrumentationKey=050c5a90-a26e-4fc3-857f-09b918d0640e;IngestionEndpoint=https://centralus-2.in.applicationinsights.azure.com/;LiveEndpoint=https://centralus.livediagnostics.monitor.azure.com/;ApplicationId=f8b31c1c-663a-4fc8-a7a1-c35816d5e518"
     },

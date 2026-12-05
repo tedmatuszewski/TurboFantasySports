@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm run serve --prefix client",
-    "start": "npm run serve --prefix client",
+    "dev": "node scripts/start-client.js",
+    "start": "node scripts/start-client.js",
     "build": "npm run build --prefix client"
   }
 }

@@ -4,6 +4,7 @@
 
 - Web app lives in `client/` (Vue), backed by Supabase with 8 data tables; includes an import-jobs feature and a riders dataset (sortable by name).
 - App was migrated from Azure to Supabase; only residual Azure reference is an optional analytics key, not data storage.
+- Domain features include leagues, a draft, and user profiles.
 
 ## Brand personality & voice
 
@@ -27,6 +28,9 @@
 - **Deployment is via GitHub Actions** building only the `client` folder. **Supabase connection info is embedded in the client build as public fallback config** (anon-style values), with env vars as overrides for local builds. User must push to GitHub to trigger redeployment.
 - Since preview is now live dev output, code changes appear immediately — no rebuild needed for preview (rebuild only for deploys).
 - Recurring "slow load → white screen" was diagnosed as dependency wipe mid-session breaking the running server's module graph; not caused by data (database contents verified clean).
+- **Auth is via Auth0**; the logged-in user's email is read in several places (leagues list, league pages, profile, draft).
+- **Preview-only identity override requested:** pin the logged-in email to the user's Bolt account email so the preview shows their profile, leagues, and draft history. The email value is not exposed in the sandbox — awaiting user-provided email before wiring the override. Normal sign-in behavior stays untouched for the deployed site.
+- The preview identity override applies to all preview viewers (not browser-specific), which is acceptable for dev.
 
 ## Open questions & assumptions
 
@@ -36,3 +40,4 @@
 - Assume the environment continues to block install scripts — avoid dependencies requiring postinstall scripts.
 - Assume Supabase anon/public key exposure in client bundle is acceptable (standard with RLS); RLS status unverified.
 - Unconfirmed whether the deployed site loads after the user pushes the deploy fix.
+- Awaiting the user's Bolt account email to complete the preview identity override; verify the pinned profile actually renders their data once wired.

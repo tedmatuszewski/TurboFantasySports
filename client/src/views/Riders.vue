@@ -32,7 +32,7 @@
   import { useStorage } from '../storage/StorageContext';
   import { ref,onMounted,computed, defineProps  } from "vue";
   import { useRoute } from 'vue-router';
-  import { useCurrentUser } from '../storage/currentUser';
+  import { useAuth0 } from '@auth0/auth0-vue';
   import Config from "../config.json";
   import RacerName from "../components/RacerName.vue";
   import Rider from "../components/Rider.vue";
@@ -65,7 +65,7 @@
   const props = defineProps([ "league" ]);
   const storage = useStorage();
   const itemsSelected = ref([]);
-  const auth0 = useCurrentUser();
+  const auth0 = useAuth0();
   const route = useRoute();
   const teams = ref([]);
   const team = ref([]);

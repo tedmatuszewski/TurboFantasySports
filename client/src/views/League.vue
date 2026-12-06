@@ -80,7 +80,7 @@
   import { useStorage } from '../storage/StorageContext';
   import { ref,onMounted,computed, reactive, nextTick  } from "vue";
   import { useRoute } from 'vue-router';
-  import { useCurrentUser } from '../storage/currentUser';
+  import { useAuth0 } from '@auth0/auth0-vue';
   import Races from "../components/Races.vue";
   import Position from "../components/Position.vue";
   import Config from "../config.json";
@@ -188,7 +188,7 @@
   ]);
 
   const storage = useStorage();
-  const auth0 = useCurrentUser();
+  const auth0 = useAuth0();
   const route = useRoute();
   const riderModal = ref(null);
   const benchRidersTable = ref(null);

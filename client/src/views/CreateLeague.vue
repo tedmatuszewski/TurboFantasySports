@@ -35,14 +35,14 @@
 <script setup>
   import { ref } from "vue";
   import { useStorage } from '../storage/StorageContext';
-  import { useCurrentUser } from '../storage/currentUser';
+  import { useAuth0 } from '@auth0/auth0-vue';
   import router from '../router/index.js';
   import Donate from "../components/Donate.vue";
 
   const leagueName = ref("");
   const leagueDescription = ref("");
   const storage = useStorage();
-  const auth0 = useCurrentUser();
+  const auth0 = useAuth0();
 
   async function createNewLeague() {
     if (!leagueName.value || !leagueName.value.trim()) {

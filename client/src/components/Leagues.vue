@@ -36,9 +36,9 @@
 <script setup>
   import { ref,onMounted,computed,watch } from "vue";
   import { useStorage } from "../storage/StorageContext";
-  import { useCurrentUser } from '../storage/currentUser';
+  import { useAuth0 } from '@auth0/auth0-vue';
   
-  const auth0 = useCurrentUser();
+  const auth0 = useAuth0();
   const storage = useStorage();
   
   let leagues = ref([]);

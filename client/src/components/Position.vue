@@ -30,10 +30,10 @@
     import { ref,onMounted,computed, reactive  } from "vue";
     import { useRoute } from 'vue-router';
     import Config from "../config.json";
-    import { useCurrentUser } from '../storage/currentUser';
+    import { useAuth0 } from '@auth0/auth0-vue';
 
     const storage = useStorage();
-    const auth0 = useCurrentUser();
+    const auth0 = useAuth0();
     const route = useRoute();
 
     let numOf250Riders = ref(0);

@@ -1,0 +1,2 @@
+UPDATE members SET partition_key='1' WHERE id IN ('095a3bae-4f35-4725-950f-1ef6c517be2b','297462b0-b36c-4a6e-aa33-454d8c445f8a','4b5693ce-f34a-4ba0-b71d-4302c7cb17b6','6a078a96-e2f4-4caf-8ae0-a38547a1cbba','6a7395a7-5ab9-423e-bf64-7f2a830b441f','74389f62-332a-47f5-9291-32f87ba8f3c4','7c485c51-1671-4df3-8349-85ec3149ca1e','9c348298-43e5-4b4a-864d-3eb12163d142','b15cd754-a18c-4f0a-9838-5aa7ad25dc1c','cad4701c-34c2-4272-8322-17cd8fb12a79');
+UPDATE members SET partition_key='3' WHERE id IN ('29fef543-2288-4b4f-b05d-159a2b241a71','a1d986f8-54a1-4ba8-9045-030608dc02ca');

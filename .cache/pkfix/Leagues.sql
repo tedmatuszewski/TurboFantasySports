@@ -1,0 +1,2 @@
+UPDATE leagues SET partition_key='1' WHERE id IN ('a079c378-16d0-47c4-83bb-7b72f6a0f2fb','aaf63116-02e6-473d-c778-c55287563a82','fa6914bd-13b3-43fc-88af-5af875f28ed7');
+UPDATE leagues SET partition_key='3' WHERE id IN ('eb8b0788-66fc-4036-8d8b-ba58f2bd7a74');

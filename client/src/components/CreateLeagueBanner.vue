@@ -12,10 +12,10 @@
 </template>
 
 <script setup>
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useCurrentUser } from '../storage/currentUser';
   import { ref,onMounted,computed,watch } from "vue";
   
-  const auth0 = useAuth0();
+  const auth0 = useCurrentUser();
   
   const isAuthenticated = computed(() => {
       return auth0.isAuthenticated.value;

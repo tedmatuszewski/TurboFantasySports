@@ -105,13 +105,13 @@
 </template>
 
 <script lang="ts">
-import { useAuth0 } from '@auth0/auth0-vue';
+import { useCurrentUser } from '../storage/currentUser';
 
 export default {
   name: "NavBar",
   setup() {
-    const auth0 = useAuth0();
-    
+    const auth0 = useCurrentUser();
+
     return {
       isAuthenticated: auth0.isAuthenticated,
       isLoading: auth0.isLoading,

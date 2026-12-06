@@ -144,9 +144,9 @@
   import { useRoute } from 'vue-router';
   import { AgGridVue } from "ag-grid-vue3";
   import Feed from "../components/Feed.vue";
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useCurrentUser } from '../storage/currentUser';
 
-  const auth0 = useAuth0();
+  const auth0 = useCurrentUser();
   const storage = useStorage();
   const route = useRoute();
   const league = ref({});

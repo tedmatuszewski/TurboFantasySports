@@ -1,0 +1,24 @@
+PartitionKey,RowKey,Timestamp,Email,Email@type,League,League@type,TeamName,TeamName@type,DraftPosition,DraftPosition@type,IsAdmin,IsAdmin@type
+1,095a3bae-4f35-4725-950f-1ef6c517be2b,2025-03-08T21:27:36.9685675Z,loganwalczak008@gmail.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,"Tampax Racing ",String,,,,
+1,297462b0-b36c-4a6e-aa33-454d8c445f8a,2025-03-08T02:52:12.7384487Z,happatters@yahoo.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Probably last,String,,,,
+1,4b5693ce-f34a-4ba0-b71d-4302c7cb17b6,2025-03-08T01:40:19.9874995Z,ted.matuszewski@outlook.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Team Tedder900,String,,,,
+1,6a078a96-e2f4-4caf-8ae0-a38547a1cbba,2025-03-02T15:46:01.573267Z,bradyfowler49@gmail.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Team Brady Fowler,String,,,,
+1,6a7395a7-5ab9-423e-bf64-7f2a830b441f,2025-03-08T03:07:52.182831Z,buffmank2007@yahoo.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Team Ken,String,,,,
+1,74389f62-332a-47f5-9291-32f87ba8f3c4,2025-03-06T22:14:06.5909896Z,davidleach1437@gmail.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Team Dave Leach,String,,,,
+1,7c485c51-1671-4df3-8349-85ec3149ca1e,2025-03-09T14:01:39.9388939Z,priemj414@yahoo.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Team Priem,String,,,,
+1,9c348298-43e5-4b4a-864d-3eb12163d142,2025-02-27T09:35:37.1098753Z,zach.fowler91@gmail.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Team Zach Fowler,String,,,,
+1,b15cd754-a18c-4f0a-9838-5aa7ad25dc1c,2025-03-10T16:33:29.9146465Z,harold.patterson25@gmail.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Watcho Mouth Bitch,String,,,,
+1,cad4701c-34c2-4272-8322-17cd8fb12a79,2025-04-01T19:59:11.4733617Z,kyletwining26@gmail.com,String,aaf63116-02e6-473d-c778-c55287563a82,String,Mixer Money,String,,,,
+2,0e87192e-2c28-4334-86d9-e7598c18a047,2026-01-05T23:45:29.7117894Z,priemj414@yahoo.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Priem,String,3,Int32,false,Boolean
+2,34e88dfc-701f-46c1-8dc0-22cf8daa2229,2026-01-05T17:19:08.2952116Z,ted.matuszewski@outlook.com,String,2487dcd0-00d2-4d8e-9cf7-986a89cf7a75,String,Team Snacks,String,1,Int32,true,Boolean
+2,3560cfea-47f0-4f44-937a-dc4edf6ad09a,2026-01-05T23:45:29.8026439Z,loganwalczak008@gmail.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Ballsack,String,5,Int32,false,Boolean
+2,4ad3e259-12d0-43d6-9e65-7c9e51c1d090,2026-01-11T20:51:38.8353715Z,harold.patterson25@gmail.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Watch your mouth,String,1,Int32,false,Boolean
+2,4de91d12-c4ad-4fe8-b890-7467596cb948,2026-11-22T15:10:50.5515683Z,ted.matuszewski@outlook.com,String,5ee2388e-ae17-4498-bd6f-827607b096aa,String,Team Snacks,String,2,Int32,true,Boolean
+2,6d277c1a-ad7b-4e7b-8c88-84ef48e1ad00,2026-01-05T23:45:29.9903434Z,bradyfowler49@gmail.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Brady,String,8,Int32,false,Boolean
+2,89149119-225d-4080-8aaf-267dd6ad2a57,2026-01-07T19:57:21.3450242Z,zach.fowler91@gmail.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Zach,String,6,Int32,true,Boolean
+2,b0279e25-e987-4b37-8a2c-f4edf086988a,2026-11-22T15:10:50.5079425Z,tmaski45@gmail.com,String,5ee2388e-ae17-4498-bd6f-827607b096aa,String,Team tmaski45@gmail.com,String,1,Int32,false,Boolean
+2,b86df9c3-9c16-41fa-b120-1b5dd7413785,2026-01-05T23:45:29.763706Z,davidleach1437@gmail.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Taint,String,7,Int32,false,Boolean
+2,e1b5a337-b345-45e6-8c44-49463fa408a0,2026-01-05T23:45:29.7457352Z,ted.matuszewski@outlook.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Turbo,String,2,Int32,false,Boolean
+2,f0f71e6a-3da0-4989-8e72-a009955e9e88,2026-01-29T19:16:27.7726616Z,buffmank2007@yahoo.com,String,07d591b3-c349-4ed2-82f1-de37b55fcc4b,String,Team Kens Crushing It,String,4,Int32,false,Boolean
+3,29fef543-2288-4b4f-b05d-159a2b241a71,2026-11-22T16:10:08.1642031Z,ted.matuszewski@outlook.com,String,eb8b0788-66fc-4036-8d8b-ba58f2bd7a74,String,Team Snacks,String,2,Int32,true,Boolean
+3,a1d986f8-54a1-4ba8-9045-030608dc02ca,2026-11-22T16:10:08.1652016Z,tmaski45@gmail.com,String,eb8b0788-66fc-4036-8d8b-ba58f2bd7a74,String,Team tmaski45@gmail.com,String,1,Int32,false,Boolean

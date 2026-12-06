@@ -1,0 +1,8 @@
+PartitionKey,RowKey,Timestamp,Name,Name@type,Description,Description@type,DraftComplete,DraftComplete@type
+1,a079c378-16d0-47c4-83bb-7b72f6a0f2fb,2025-11-23T16:06:39.9702852Z,Test 1,String,asdf,String,,
+1,aaf63116-02e6-473d-c778-c55287563a82,2025-02-26T19:49:17.6877406Z,2025 Casing Singles,String,This is the casing singles league. A group of friends that get together for drafts and chat about the race.,String,,
+1,fa6914bd-13b3-43fc-88af-5af875f28ed7,2025-11-22T21:44:39.3809792Z,2026 Casing Singles,String,This is the casing singles league. A group of friends that get together for drafts and chat about the race.,String,,
+2,07d591b3-c349-4ed2-82f1-de37b55fcc4b,2026-01-06T00:32:50.428902Z,Casing Singles 2026,String,"Welcome to the league where your hopes of winning are as thin as a privateer’s tire budget. Here, we gather weekly to pretend we actually understand suspension settings while picking riders based entirely on who has the coolest helmet paint job",String,true,Boolean
+2,2487dcd0-00d2-4d8e-9cf7-986a89cf7a75,2026-01-23T17:30:43.3755005Z,Testing,String,test,String,true,Boolean
+2,5ee2388e-ae17-4498-bd6f-827607b096aa,2026-11-22T15:11:03.4403357Z,Casing Singles 2027,String,Group of cool dudes who like supercross to do some fantasy sports!,String,true,Boolean
+3,eb8b0788-66fc-4036-8d8b-ba58f2bd7a74,2026-11-22T16:10:16.8956914Z,2027 Casing Singles,String,Dudes,String,true,Boolean

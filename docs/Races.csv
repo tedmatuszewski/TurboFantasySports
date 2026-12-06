@@ -1,0 +1,52 @@
+PartitionKey,RowKey,Timestamp,Name,Name@type,Date,Date@type,Lites,Lites@type,Racerx,Racerx@type
+1,003ae11f-465a-4a60-8c37-7c057d50ecc4,2025-03-09T20:38:17.7655908Z,Philadelphia,String,2025-04-12T15:00:00-04:00,String,250SX East/West Showdown,String,philadelphia,String
+1,01eaaa47-1c5a-423a-870f-2b97c16d91a1,2025-03-09T20:38:18.5201607Z,Seattle,String,2025-03-29T19:00:00-04:00,String,250SX West,String,seattle,String
+1,0635f94a-f670-4b60-909c-d3166ac453f2,2025-03-09T20:38:18.4781841Z,Birmingham,String,2025-03-22T19:00:00-04:00,String,250SX East,String,birmingham,String
+1,0824ef4b-cabe-4b40-b99c-990bccb20a96,2025-03-09T20:38:17.4767553Z,Daytona,String,2025-03-01T19:00:00-05:00,String,250SX East,String,daytona,String
+1,0b680f53-fcab-42b0-813a-1097181d6946,2025-03-09T20:38:18.2263281Z,Tampa,String,2025-02-08T19:00:00-05:00,String,250SX East,String,tampa,String
+1,1e42f7cb-1e84-4b8d-8fb0-988853881639,2025-03-09T20:38:18.2663055Z,Detroit,String,2025-02-15T15:00:00-05:00,String,250SX East,String,detroit,String
+1,249690df-8432-4177-9c6e-170b04e367f4,2025-03-09T20:38:18.7140503Z,Pittsburgh,String,2025-04-26T19:00:00-04:00,String,250SX East,String,pittsburgh,String
+1,27342467-bf36-4427-8c50-a5aa7be6c1b9,2025-03-09T20:38:18.1733588Z,Glendale,String,2025-02-01T19:00:00-05:00,String,250SX West,String,glendale,String
+1,3258621d-964a-4b57-901d-8473f33be5b1,2025-03-09T20:58:38.4294812Z,Arlington,String,2025-02-22T19:00:00-05:00,String,250SX West,String,arlington,String
+1,478b00fa-4e60-499f-b092-b244b8ba13b9,2025-03-09T20:38:18.675072Z,East Rutherford,String,2025-04-19T15:00:00-04:00,String,250SX East,String,east-rutherford,String
+1,49d0bb91-c979-4aaa-95a9-2601c3d5d9a5,2025-03-09T20:38:18.4352088Z,Indianapolis,String,2025-03-08T19:00:00-05:00,String,250SX East/West Showdown,String,indianapolis,String
+1,4efb1e5b-e328-44a2-a521-3c4766b3af17,2025-03-09T20:49:17.3115778Z,Anaheim 2,String,2025-01-25T19:00:00-05:00,String,250SX West,String,anaheim-2,String
+1,7a63adcd-1664-4618-8010-94366ef757c9,2025-03-09T20:49:46.9317402Z,Anaheim 1 (A1),String,2025-01-11T19:00:00-05:00,String,250SX West,String,anaheim-1,String
+1,8114ce8c-000d-4d51-8395-fdc52d318ad8,2025-03-09T20:38:17.9055112Z,Denver,String,2025-05-03T19:00:00-04:00,String,250SX West,String,denver,String
+1,a05e3104-cec0-4037-bc94-c4e71dc83294,2025-03-09T20:38:18.8419767Z,Salt Lake City,String,2025-05-10T19:00:00-04:00,String,250SX East/West Showdown,String,salt-lake-city,String
+1,b0347817-28f2-4803-b59a-063b4119ace9,2025-03-09T20:46:36.507833Z,San Diego,String,2025-01-18T19:00:00-05:00,String,250SX West,String,san-diego,String
+1,b0d0a482-ce82-495c-960b-a348a333e2de,2025-04-05T21:15:04.7919464Z,Foxborough,String,2025-04-05T19:00:00-04:00,String,250SX East,String,foxborough,String
+2,0eb2193f-ed2e-4a0b-b3bf-110626b85244,2026-01-09T16:17:48.4973428Z,Seattle,String,2026-02-14T19:00:00-05:00,String,250SX West,String,sx/2026/seattle,String
+2,25fe21c6-f265-4c12-abbd-e14c459db0c0,2026-01-09T16:23:42.3657406Z,Salt Lake City,String,2026-05-09T19:00:00-04:00,String,250SX East/West Showdown,String,sx/2026/salt-lake-city,String
+2,4b122e05-4678-47be-be9a-567afdb8578c,2026-01-09T16:18:56.2927907Z,Daytona,String,2026-02-28T19:00:00-05:00,String,250SX East,String,sx/2026/daytona,String
+2,4bc478d2-8c45-4710-a14b-d8a08b9759c1,2026-01-09T16:15:06.7772985Z,Anaheim 1 (A1),String,2026-01-10T19:00:00-05:00,String,250SX West,String,sx/2026/anaheim-1,String
+2,4c04bae5-e868-490b-919c-d2ad9f7f9d9b,2026-01-09T16:20:03.0818507Z,Birmingham,String,2026-03-21T19:00:00-04:00,String,250SX East/West Showdown,String,sx/2026/birmingham,String
+2,4c463e16-38c6-410e-8de0-48551034d881,2026-01-09T16:21:38.6368512Z,Nashville,String,2026-04-11T15:00:00-04:00,String,250SX East,String,sx/2026/nashville,String
+2,569bb385-3d74-4d1d-9b98-48b6b516a391,2026-01-09T16:20:35.2583306Z,Detroit,String,2026-03-28T19:00:00-04:00,String,250SX East,String,sx/2026/detroit,String
+2,6375fce0-ead9-4749-91f0-eb09a386856f,2026-01-09T16:14:09.2643976Z,San Diego,String,2026-01-17T19:00:00-05:00,String,250SX West,String,sx/2026/san-diego,String
+2,6e33a43c-a90d-487c-80d1-4e6a384ff84e,2026-01-09T16:23:09.2228081Z,Denver,String,2026-05-02T19:00:00-04:00,String,250SX West,String,sx/2026/denver,String
+2,966558c1-1e61-420d-b301-2349096493a8,2026-01-09T16:21:05.5867694Z,St. Louis,String,2026-04-04T19:00:00-04:00,String,250SX East/West Showdown,String,sx/2026/st-louis,String
+2,980d4114-a3d1-4a08-8244-8f9619a9120b,2026-01-09T16:16:45.1367982Z,Houston,String,2026-01-31T19:00:00-05:00,String,250SX West,String,sx/2026/houston,String
+2,9954f37b-4b80-487b-96ef-3472cc6a66fd,2026-01-09T16:22:08.7017121Z,Cleveland,String,2026-04-18T15:00:00-04:00,String,250SX East,String,sx/2026/cleveland,String
+2,bb0eb2ff-5c3b-4509-8de4-ab894fd24603,2026-01-09T16:18:23.5641952Z,Arlington,String,2026-02-21T19:00:00-05:00,String,250SX East,String,sx/2026/arlington,String
+2,c16f94cf-9167-475d-bce9-8e37d27c15c7,2026-01-09T16:17:14.8641977Z,Glendale,String,2026-02-07T19:00:00-05:00,String,250SX West,String,sx/2026/glendale,String
+2,c87e83d1-dea0-4fcb-989d-f54d75ecf282,2026-01-09T16:22:39.2987212Z,Philadelphia,String,2026-04-25T19:00:00-04:00,String,250SX East,String,sx/2026/philadelphia,String
+2,d113bae3-a9d5-498c-a027-224548159698,2026-01-09T16:15:47.2494914Z,Anaheim 2 (A2),String,2026-01-24T19:00:00-05:00,String,250SX West,String,sx/2026/anaheim-2,String
+2,d6eb86fc-2e26-4f11-889e-57d7934ccf87,2026-01-09T16:19:30.2154755Z,Indianapolis,String,2026-03-07T19:00:00-05:00,String,250SX East,String,sx/2026/indianapolis,String
+3,081576e9-b767-4f7c-841e-a92e88fb4154,2026-11-17T13:16:55.1633292Z,Tampa,String,2027-02-07T00:00:00.0000000Z,String,250SX East,String,sx/2027/tampa,String
+3,0ede379f-2f4a-4710-9ef3-d1bd14fc3dff,2026-11-17T13:16:56.037487Z,Salt Lake City,String,2027-05-16T00:00:00.0000000Z,String,250SX East/West Showdown,String,sx/2027/salt-lake-city,String
+3,19237923-d8ce-40f8-9230-d0910a15614f,2026-11-17T13:16:55.3819794Z,Arlington,String,2027-02-28T00:00:00.0000000Z,String,250SX West,String,sx/2027/arlington,String
+3,24d93ed3-4745-4755-9cc4-56d3ba6aa7f2,2026-11-17T13:16:55.6705184Z,Foxborough,String,2027-04-04T00:00:00.0000000Z,String,250SX East,String,sx/2027/foxborough,String
+3,37a9f8e0-4056-4737-848c-4e4590ec8317,2026-11-17T13:16:55.3090963Z,Detroit,String,2027-02-21T00:00:00.0000000Z,String,250SX East,String,sx/2027/detroit,String
+3,48f138a1-3248-4868-af3d-a21918e0230c,2026-11-17T13:16:55.4588566Z,Daytona,String,2027-03-07T00:00:00.0000000Z,String,250SX East,String,sx/2027/daytona,String
+3,92a3a536-b2bd-4707-8796-3e3c2c247afa,2026-11-17T13:16:55.0844554Z,San Antonio,String,2027-01-31T00:00:00.0000000Z,String,250SX West,String,sx/2027/san-antonio,String
+3,9c34bc9a-d5c6-441d-ad74-b648d6bbfe8d,2026-11-17T13:16:55.8162862Z,East Rutherford,String,2027-04-18T00:00:00.0000000Z,String,250SX East,String,sx/2027/east-rutherford,String
+3,a9aeb670-9352-499c-98a9-9675780d4cf1,2026-11-17T13:16:55.5257496Z,Indianapolis,String,2027-03-14T00:00:00.0000000Z,String,250SX East,String,sx/2027/indianapolis,String
+3,add2f715-f947-4117-9fce-1294f5721a86,2026-11-17T13:16:55.2362138Z,Glendale,String,2027-02-14T00:00:00.0000000Z,String,250SX East/West Showdown,String,sx/2027/glendale,String
+3,b4426f43-1116-48ac-ad95-163e3419b6e7,2026-11-17T13:16:54.8228733Z,Anaheim 1 (A1),String,2027-01-10T00:00:00.0000000Z,String,250SX West,String,sx/2027/anaheim-1,String
+3,be8c400e-40a3-43bd-a09e-bd0ea8821117,2026-11-17T13:16:55.89516Z,Pittsburgh,String,2027-04-25T00:00:00.0000000Z,String,250SX East/West Showdown,String,sx/2027/pittsburgh,String
+3,d2d48f34-efca-4a06-b814-c761b5d84052,2026-11-17T13:16:55.5986336Z,Seattle,String,2027-03-21T00:00:00.0000000Z,String,250SX West,String,sx/2027/seattle,String
+3,da3dcf0a-7b46-49b8-aeb3-f14bc9099ff1,2026-11-17T13:16:54.9097347Z,San Diego,String,2027-01-17T00:00:00.0000000Z,String,250SX West,String,sx/2027/san-diego,String
+3,e2d4a24d-6e32-4cb2-9acc-0968f2e3bf18,2026-11-17T13:16:55.7424037Z,Baltimore,String,2027-04-11T00:00:00.0000000Z,String,250SX East,String,sx/2027/baltimore,String
+3,e6e3c985-e961-4aaa-9f54-7616ceeb4cbc,2026-11-17T13:16:55.015565Z,Anaheim 2 (A2),String,2027-01-24T00:00:00.0000000Z,String,250SX West,String,sx/2027/anaheim-2,String
+3,eadb05a3-4978-41d4-89c6-3a90578a6638,2026-11-17T13:16:55.9660466Z,Denver,String,2027-05-09T00:00:00.0000000Z,String,250SX West,String,sx/2027/denver,String

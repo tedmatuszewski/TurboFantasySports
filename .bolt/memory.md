@@ -28,9 +28,10 @@
 - **Deployment is via GitHub Actions** building only the `client` folder. **Supabase connection info is embedded in the client build as public fallback config** (anon-style values), with env vars as overrides for local builds. User must push to GitHub to trigger redeployment.
 - Since preview is now live dev output, code changes appear immediately — no rebuild needed for preview (rebuild only for deploys).
 - Recurring "slow load → white screen" was diagnosed as dependency wipe mid-session breaking the running server's module graph; not caused by data (database contents verified clean).
-- **Auth is via Auth0**; the logged-in user's email is read in several places (leagues list, league pages, profile, draft).
-- **Preview-only identity override requested:** pin the logged-in email to the user's Bolt account email so the preview shows their profile, leagues, and draft history. The email value is not exposed in the sandbox — awaiting user-provided email before wiring the override. Normal sign-in behavior stays untouched for the deployed site.
-- The preview identity override applies to all preview viewers (not browser-specific), which is acceptable for dev.
+- **Auth is via Auth0**; the logged-in user's email is read in several places (leagues list, league pages, profile, draft, NavBar, manage-league).
+- **Preview identity override implemented:** in dev/preview mode, a shared auth helper returns a profile pinned to ted.matuszewski@outlook.com (profile entry added to the app's config file) instead of raw Auth0. All consumers (leagues list, league/draft pages, profile, manage-league, NavBar) were refactored to use this single helper; raw Auth0 usage removed. Production builds are untouched — real Auth0 sign-in applies.
+- The preview override applies to all preview viewers (not browser-specific), which is acceptable for dev.
+- Known limitation: the preview cannot perform actions requiring a real Auth0 token.
 
 ## Open questions & assumptions
 
@@ -40,4 +41,5 @@
 - Assume the environment continues to block install scripts — avoid dependencies requiring postinstall scripts.
 - Assume Supabase anon/public key exposure in client bundle is acceptable (standard with RLS); RLS status unverified.
 - Unconfirmed whether the deployed site loads after the user pushes the deploy fix.
-- Awaiting the user's Bolt account email to complete the preview identity override; verify the pinned profile actually renders their data once wired.
+- Verify the pinned profile actually renders the user's data (name, picture, leagues, draft history) in the preview.
+- If the profile entry added to config for the override doesn't match real data (e.g., missing ID fields), preview actions beyond reading may fail — unverified.

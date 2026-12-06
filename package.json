@@ -5,6 +5,6 @@
   "scripts": {
     "dev": "node scripts/start-client.js",
     "start": "node scripts/start-client.js",
-    "build": "npm run build --prefix client"
+    "build": "npm --prefix client run build"
   }
 }

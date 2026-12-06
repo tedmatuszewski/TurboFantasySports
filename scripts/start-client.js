@@ -1,30 +1,32 @@
-// Starts the preview by serving the prebuilt app from client/dist.
-// Zero dependencies needed at startup — the built output is self-contained,
-// so wiped node_modules can never break or slow the preview.
-// Rebuild only happens when dist is missing (rare, ~10s with cached deps).
+// Starts the preview: runs the client dev server (`npm run serve`).
+// Reliability: this environment wipes client/node_modules between sessions,
+// which makes `vite` vanish and the preview hang/white-screen. If the dev
+// server binary is missing, restore it from the in-project cache (~3s)
+// before starting; fall back to npm install if the cache is gone.
 const { existsSync, statSync } = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const root = path.join(__dirname, '..');
-const clientDir = path.join(root, 'client');
-const distIndex = path.join(clientDir, 'dist', 'index.html');
+const clientDir = path.join(__dirname, '..', 'client');
 const viteBin = path.join(clientDir, 'node_modules', '.bin', 'vite');
-const cacheArchive = path.join(root, '.cache', 'client-node-modules.tar.gz');
+const cacheArchive = path.join(__dirname, '..', '.cache', 'client-node-modules.tar.gz');
 
-if (!existsSync(distIndex)) {
-  console.log('No built app found — building once...');
-  if (!existsSync(viteBin) && existsSync(cacheArchive) && statSync(cacheArchive).size > 1024) {
-    spawnSync('tar', ['-xzf', cacheArchive, '-C', clientDir], { stdio: 'inherit' });
+if (!existsSync(viteBin)) {
+  if (existsSync(cacheArchive) && statSync(cacheArchive).size > 1024) {
+    console.log('client dependencies missing — restoring from cache...');
+    const restore = spawnSync('tar', ['-xzf', cacheArchive, '-C', clientDir], { stdio: 'inherit' });
+    if (restore.status !== 0) console.error('cache restore failed, falling back to install');
   }
-  const build = spawnSync('npm', ['run', 'build'], { cwd: root, stdio: 'inherit' });
-  if (build.status !== 0) {
-    console.error('Build failed');
-    process.exit(build.status ?? 1);
+  if (!existsSync(viteBin)) {
+    console.log('installing client dependencies...');
+    const install = spawnSync('npm', ['install'], { cwd: clientDir, stdio: 'inherit' });
+    if (install.status !== 0) {
+      console.error('dependency install failed');
+      process.exit(install.status ?? 1);
+    }
   }
 }
 
-const server = spawnSync('node', [path.join(__dirname, 'serve-dist.js')], {
-  stdio: 'inherit',
-});
-process.exit(server.status ?? 1);
+// Dev server on port 3000 (pinned in client/vite.config.js).
+const serve = spawnSync('npm', ['--prefix', clientDir, 'run', 'serve'], { stdio: 'inherit' });
+process.exit(serve.status ?? 1);

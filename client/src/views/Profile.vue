@@ -47,14 +47,13 @@
 </template>
 
 <script setup>
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useAuth } from '../auth/useAuth';
   import { AgGridVue } from "ag-grid-vue3";
   import { onMounted, ref, watch } from 'vue';
   import { useStorage } from '../storage/StorageContext';
   import TableViewPastLeague from '../components/TableViewPastLeague.vue'
 
-  const auth0 = useAuth0();
-  const user = auth0.user;
+  const { user } = useAuth();
   const data = ref([]);
   const storage = useStorage();
   const seasons = ref([]);

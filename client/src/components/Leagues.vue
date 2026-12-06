@@ -36,20 +36,16 @@
 <script setup>
   import { ref,onMounted,computed,watch } from "vue";
   import { useStorage } from "../storage/StorageContext";
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useAuth } from "../auth/useAuth";
   
-  const auth0 = useAuth0();
+  const { isAuthenticated, user } = useAuth();
   const storage = useStorage();
   
   let leagues = ref([]);
   let members = ref([]);
 
-  const isAuthenticated = computed(() => {
-      return auth0.isAuthenticated.value;
-  });
-
   onMounted(async () => {
-    if(isAuthenticated) {
+    if(isAuthenticated.value) {
       members.value =  storage.Members.data;
       leagues.value =  storage.Leagues.data;
     }
@@ -65,13 +61,13 @@
   });
 
   function isMember(league) {
-    var member = members.value.find(m => m.League === league.rowKey && m.Email === auth0.user.value.email);
+    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value.email);
 
     return member !== undefined;
   }
 
   function isAdmin(league) {
-    var member = members.value.find(m => m.League === league.rowKey && m.Email === auth0.user.value.email && m.IsAdmin);
+    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value.email && m.IsAdmin);
 
     return member !== undefined;
   }

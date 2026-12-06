@@ -144,9 +144,9 @@
   import { useRoute } from 'vue-router';
   import { AgGridVue } from "ag-grid-vue3";
   import Feed from "../components/Feed.vue";
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useAuth } from '../auth/useAuth';
 
-  const auth0 = useAuth0();
+  const { user } = useAuth();
   const storage = useStorage();
   const route = useRoute();
   const league = ref({});
@@ -158,7 +158,7 @@
   });
 
   const me = computed(() => {
-    return members.value.find(member => member.Email === auth0.user.value?.email);
+    return members.value.find(member => member.Email === user.value?.email);
   });
 
   const colDefs = ref([

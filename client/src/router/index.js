@@ -11,7 +11,7 @@ import Riders from "../views/Riders.vue";
 import CreateLeague from "../views/CreateLeague.vue";
 import ManageLeague from "../views/ManageLeague.vue";
 import Draft from "../views/Draft.vue";
-import { createAuthGuard } from "@auth0/auth0-vue";
+import { requireAuth } from "../auth/useAuth";
 
 const routes = [
   {
@@ -23,7 +23,7 @@ const routes = [
     path: "/profile",
     name: "profile",
     component: Profile,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/privacy",
@@ -34,55 +34,55 @@ const routes = [
     path: "/league/:id",
     name: "league",
     component: League,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/matchup/:id",
     name: "matchup",
     component: Matchup,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/standings/:id",
     name: "standings",
     component: Standings,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/contact",
     name: "contact",
     component: Contact,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/league/:id/:race",
     name: "result",
     component: Result,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/league/:id/riders",
     name: "riders",
     component: Riders,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/league",
     name: "CreateLeague",
     component: CreateLeague,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/league/:id/manage",
     name: "ManageLeague",
     component: ManageLeague,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   },
   {
     path: "/league/:id/draft",
     name: "draft",
     component: Draft,
-    beforeEnter: createAuthGuard(app)
+    beforeEnter: requireAuth
   }
 ];
 

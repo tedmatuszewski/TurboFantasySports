@@ -50,11 +50,13 @@
                 data-toggle="dropdown"
               >
                 <img
+                  v-if="user?.picture"
                   :src="user.picture"
                   alt="User's profile picture"
                   class="nav-user-profile rounded-circle"
                   width="50"
                 />
+                <span v-else class="nav-user-profile rounded-circle d-inline-flex align-items-center justify-content-center">T</span>
               </a>
               <div class="dropdown-menu dropdown-menu-right">
                 <div class="dropdown-header">{{ user.name }}</div>
@@ -80,11 +82,13 @@
             <li class="nav-item">
               <span class="user-info">
                 <img
+                  v-if="user?.picture"
                   :src="user.picture"
                   alt="User's profile picture"
                   class="nav-user-profile d-inline-block rounded-circle mr-3"
                   width="50"
                 />
+                <span v-else class="nav-user-profile rounded-circle d-inline-flex align-items-center justify-content-center mr-3">T</span>
                 <h6 class="d-inline-block">{{ user.name }}</h6>
               </span>
             </li>
@@ -105,26 +109,22 @@
 </template>
 
 <script lang="ts">
-import { useAuth0 } from '@auth0/auth0-vue';
+import { useAuth } from "../auth/useAuth";
 
 export default {
   name: "NavBar",
   setup() {
-    const auth0 = useAuth0();
+    const auth = useAuth();
 
     return {
-      isAuthenticated: auth0.isAuthenticated,
-      isLoading: auth0.isLoading,
-      user: auth0.user,
+      isAuthenticated: auth.isAuthenticated,
+      isLoading: auth.isLoading,
+      user: auth.user,
       login() {
-        auth0.loginWithRedirect();
+        auth.login();
       },
       logout() {
-        auth0.logout({
-          logoutParams: {
-            returnTo: window.location.origin
-          }
-        });
+        auth.logout();
       }
     }
   }

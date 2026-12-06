@@ -35,14 +35,14 @@
 <script setup>
   import { ref } from "vue";
   import { useStorage } from '../storage/StorageContext';
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useAuth } from '../auth/useAuth';
   import router from '../router/index.js';
   import Donate from "../components/Donate.vue";
 
   const leagueName = ref("");
   const leagueDescription = ref("");
   const storage = useStorage();
-  const auth0 = useAuth0();
+  const { user } = useAuth();
 
   async function createNewLeague() {
     if (!leagueName.value || !leagueName.value.trim()) {
@@ -64,7 +64,7 @@
 
     let member = await storage.Members.create({
       League: league.rowKey,
-      Email: auth0.user.value.email,
+      Email: user.value.email,
       IsAdmin: true,
       TeamName: "Team Snacks"
     });

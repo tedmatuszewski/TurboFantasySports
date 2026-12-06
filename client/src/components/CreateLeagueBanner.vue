@@ -12,14 +12,9 @@
 </template>
 
 <script setup>
-  import { useAuth0 } from '@auth0/auth0-vue';
-  import { ref,onMounted,computed,watch } from "vue";
-  
-  const auth0 = useAuth0();
-  
-  const isAuthenticated = computed(() => {
-      return auth0.isAuthenticated.value;
-  });
+  import { useAuth } from "../auth/useAuth";
+
+  const { isAuthenticated } = useAuth();
 </script>
 
 <style scoped>

@@ -30,10 +30,10 @@
     import { ref,onMounted,computed, reactive  } from "vue";
     import { useRoute } from 'vue-router';
     import Config from "../config.json";
-    import { useAuth0 } from '@auth0/auth0-vue';
+    import { useAuth } from '../auth/useAuth';
 
     const storage = useStorage();
-    const auth0 = useAuth0();
+    const { user } = useAuth();
     const route = useRoute();
 
     let numOf250Riders = ref(0);
@@ -74,7 +74,7 @@
     }
 
     onMounted(async () => {
-        member = storage.Members.getByLeagueAndEmail2(route.params.id, auth0.user.value.email);
+        member = storage.Members.getByLeagueAndEmail2(route.params.id, user.value.email);
         let team = storage.Teams.getByLeagueAndMember2(route.params.id, member.rowKey);
         let results = storage.Results.getByLeague2(route.params.id);
         let riders = storage.Riders.data;

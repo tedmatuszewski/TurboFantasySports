@@ -80,7 +80,7 @@
   import { useStorage } from '../storage/StorageContext';
   import { ref,onMounted,computed, reactive, nextTick  } from "vue";
   import { useRoute } from 'vue-router';
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useAuth } from '../auth/useAuth';
   import Races from "../components/Races.vue";
   import Position from "../components/Position.vue";
   import Config from "../config.json";
@@ -93,6 +93,7 @@
   import TableRemove from "../components/TableRemove.vue";
   import RiderTableKey from "../components/RiderTableKey.vue";
 
+  const { user } = useAuth();
   const benchColDefs = ref([
     { field: "Number", headerName: "#", width: 60 },
     { field: "Name", headerName: "Name" },
@@ -188,7 +189,6 @@
   ]);
 
   const storage = useStorage();
-  const auth0 = useAuth0();
   const route = useRoute();
   const riderModal = ref(null);
   const benchRidersTable = ref(null);
@@ -209,7 +209,7 @@
 
   onMounted(async () => {
     league.value = storage.Leagues.getSingle(route.params.id);
-    member = storage.Members.getByLeagueAndEmail2(route.params.id, auth0.user.value.email);
+    member = storage.Members.getByLeagueAndEmail2(route.params.id, user.value.email);
     myRidersList.value = storage.getTeam(route.params.id, member.rowKey).sort((a, b) => {
       return (a.IsBench === true) - (b.IsBench === true); // Sort by IsBench: false (active) riders first, then true (bench) riders
     });

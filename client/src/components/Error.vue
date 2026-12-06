@@ -7,14 +7,11 @@
   </div>
 </template>
 
-<script lang="ts">
-export default {
-  name: "ErrorMessage",
-  computed: {
-    msg() {
-      return this.$auth0.error.value;
-    }
-  }
-};
+<script setup>
+import { computed } from "vue";
+import { useAuth } from "../auth/useAuth";
+
+const { error } = useAuth();
+const msg = computed(() => error.value);
 </script>
 

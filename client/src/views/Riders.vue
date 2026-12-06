@@ -32,7 +32,7 @@
   import { useStorage } from '../storage/StorageContext';
   import { ref,onMounted,computed, defineProps  } from "vue";
   import { useRoute } from 'vue-router';
-  import { useAuth0 } from '@auth0/auth0-vue';
+  import { useAuth } from '../auth/useAuth';
   import Config from "../config.json";
   import RacerName from "../components/RacerName.vue";
   import Rider from "../components/Rider.vue";
@@ -65,7 +65,7 @@
   const props = defineProps([ "league" ]);
   const storage = useStorage();
   const itemsSelected = ref([]);
-  const auth0 = useAuth0();
+  const { user } = useAuth();
   const route = useRoute();
   const teams = ref([]);
   const team = ref([]);
@@ -86,7 +86,7 @@
   });
 
   onMounted(() => {
-    member.value = storage.Members.getByLeagueAndEmail2(route.params.id, auth0.user.value.email);
+    member.value = storage.Members.getByLeagueAndEmail2(route.params.id, user.value.email);
     team.value = storage.Teams.getByLeagueAndMember2(route.params.id, member.value.rowKey);
     riders.value = storage.getAvailableRiders(route.params.id);
     league.value = storage.Leagues.getSingle(route.params.id);

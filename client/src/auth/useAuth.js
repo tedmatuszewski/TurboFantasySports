@@ -5,8 +5,10 @@ const localEmail = "ted.matuszewski@outlook.com";
 let routeGuard = () => true;
 
 function isLocalhost() {
-  return typeof window !== "undefined" &&
-    ["localhost", "127.0.0.1", "::1", "[::1]"].includes(window.location.hostname);
+  // The Bolt preview proxies the dev server through a non-localhost origin,
+  // so hostname checks fail there. import.meta.env.DEV is true for any dev
+  // server run (vite serve) and false for production builds.
+  return import.meta.env.DEV;
 }
 
 function createLocalAuth() {

@@ -30,7 +30,8 @@
 - Since preview is live dev output, code changes appear immediately — no rebuild needed for preview (rebuild only for deploys).
 - Recurring "slow load → white screen" was diagnosed as dependency wipe mid-session breaking the running server's module graph; not caused by data.
 - **Auth is via Auth0**; the logged-in user's email is read in several places (leagues list, league pages, profile, draft, NavBar, manage-league).
-- **Preview identity override was attempted and reverted.** A helper pinned to a fixed profile across all consumers, but user found it unreliable/complex to wire up; all components were restored to direct Auth0 usage and the helper + its config entry were removed. **Do not re-attempt a preview identity override.**
+- **Local/preview auth bypass uses the Vite dev-mode flag, not a URL check.** An earlier `localhost` URL check failed in the preview (proxied address), falling back to real Auth0. Now: dev mode ⇒ automatic fake sign-in as Ted Matuszewski's profile; deployed production ⇒ real Auth0 flow.
+- An earlier preview identity override helper pinned to a fixed profile across all consumers was reverted as unreliable; the current bypass lives in the auth wrapper only. Do not reintroduce per-component identity wiring.
 - **Partition keys restored from source CSVs** (an earlier import had overwritten all rows to "2"). Current distribution: Leagues 3/3/1; Members 10/11/2; Races 17/17/17; Riders 297 under key 1; Entries 1,738/1,640; Outcomes 748/2,068; Results 1,086/2,416; Teams 66/73/12; Feeds 170/372/14 (per key 1/2/3).
 - **App config points at partition key "2"** — older seasons under keys 1/3 exist in DB but are invisible in the app; offered a season switcher, user hasn't responded yet.
 
@@ -42,5 +43,5 @@
 - Assume the environment continues to block install scripts — avoid dependencies requiring postinstall scripts.
 - Assume Supabase anon/public key exposure in client bundle is acceptable (standard with RLS); RLS status unverified.
 - Unconfirmed whether the deployed site loads after the user pushes the deploy fix.
-- Preview now shows the real Auth0 login flow — unverified whether the user can sign in within the preview environment.
+- Unverified whether the dev-mode auth bypass works as expected on the user's next preview reload.
 - User has not yet decided whether to add a partition-key/season switcher in the app.

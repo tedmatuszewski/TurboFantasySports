@@ -1,6 +1,6 @@
 <template>
     <div class="callout-dark text-center fade-in-b">
-        <h1>Play - <b>Watch</b> - Score</h1>
+        <h1>Play - <strong style="font-weight: 700;">Watch</strong> - Score</h1>
     </div>
 </template>
 

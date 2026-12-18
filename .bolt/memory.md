@@ -4,7 +4,7 @@
 
 - Web app lives in `client/` (Vue), backed by Supabase with 8 data tables; includes an import-jobs feature and a riders dataset (sortable by name).
 - Migrated from Azure to Supabase; only residual Azure reference is an optional analytics key, not data storage.
-- Domain features: leagues, a draft, user profiles, riders — a fantasy-style league game where members draft riders into rosters.
+- Domain features: leagues, a draft, user profiles, riders — a fantasy-style league game where members draft riders into rosters and accrue points from race results.
 
 ## Brand personality & voice
 
@@ -12,7 +12,7 @@
 
 ## Visual design & UX direction
 
-- Not yet inferred beyond the Vue-based client app.
+- Standings UI includes a personal "place" heading; when no results exist yet, it should show a shared tie for first (e.g. "1st") rather than blank — users prefer a meaningful empty state over an empty indicator.
 
 ## Decisions, constraints & rationale
 
@@ -22,7 +22,7 @@
 - Dev server uses **hash-based routing**; no routing config needed for static serving.
 - Dev-server start commands time out normally when the server keeps running — not an error.
 - **Vite upgraded from a 2021-era version to modern Vite** to fix a preview crash from blocked install scripts. Avoid dependencies requiring postinstall scripts.
-- Production build passes; only an informational bundle-size warning.
+- Production build passes; only an informational bundle-size warning. No typecheck command is configured in this project.
 - **Deployment via GitHub Actions** building only the `client` folder. **Supabase connection info is embedded in the client build as public fallback config** (anon-style values), with env vars as overrides for local builds. User must push to GitHub to redeploy.
 - Since preview is live dev output, code changes appear immediately — no rebuild needed for preview.
 - Recurring "slow load → white screen" diagnosed as dependency wipe mid-session breaking the module graph; not data-related.
@@ -35,6 +35,7 @@
 - **Roster ownership is via team records**: teams map league + member + rider; rider records hold only rider attributes (name, class). Roster limit is a configured value; points/bench/matchup logic ties to the filtered roster.
 - **Riders table dedup: COMPLETED.** Duplicated rows (598 → 299) deleted; uniqueness now enforced on rider id alone. Legacy "season" column remains physically but is unused; no real data lost. Client-side roster dedup safety logic retained.
 - Roster-count fix and draft available-rider list now work correctly off the clean one-row-per-rider catalog; no DB rows needed changing.
+- **Standings with no results: FIXED.** Personal rank heading was blank because it was computed only from result rows. Rank now includes all league members seeded at zero points and treats an all-zero standings list as a shared first-place tie.
 
 ## Open questions & assumptions
 

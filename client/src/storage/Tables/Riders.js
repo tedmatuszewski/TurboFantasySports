@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import Rider from '../../models/Rider';
-import config from '../../config';
 import supabase from '../supabase';
 
 const table = "Riders";
@@ -9,7 +8,6 @@ const tableName = "riders";
 function fromRow(row) {
     return new Rider({
         rowKey: row.id,
-        partitionKey: row.partition_key,
         timestamp: row.created_at,
         Name: row.name,
         Number: row.number,

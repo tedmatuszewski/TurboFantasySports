@@ -16,7 +16,6 @@ export default class Rider {
       this.AveragePlace = entity.AveragePlace;
       this.TotalOutcomes = entity.TotalOutcomes;
       this.rowKey = entity.rowKey;
-      this.partitionKey = entity.partitionKey;
       this.etag = entity.etag;
       this.timestamp = entity.timestamp;
     }

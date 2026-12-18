@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import Team from '../../models/Team';
-import config from '../../config';
 import supabase from '../supabase';
 
 const table = "Teams";
@@ -9,7 +8,6 @@ const tableName = "teams";
 function fromRow(row) {
     return new Team({
         rowKey: row.id,
-        partitionKey: row.partition_key,
         Rider: row.rider,
         League: row.league,
         Member: row.member,
@@ -42,8 +40,7 @@ export default defineStore(table, {
         async fillData() {
             const { data, error } = await supabase
                 .from(tableName)
-                .select('*')
-                .eq('partition_key', config.partitionKey);
+                .select('*');
 
             if (error) {
                 console.error(`${table} fillData failed:`, error);
@@ -57,7 +54,6 @@ export default defineStore(table, {
             const { data, error } = await supabase
                 .from(tableName)
                 .insert({
-                    partition_key: config.partitionKey,
                     rider: entity.Rider,
                     league: entity.League,
                     member: entity.Member,
@@ -80,8 +76,7 @@ export default defineStore(table, {
             const { error } = await supabase
                 .from(tableName)
                 .delete()
-                .eq('id', key)
-                .eq('partition_key', config.partitionKey);
+                .eq('id', key);
 
             if (error) {
                 console.error(`${table} remove failed:`, error);
@@ -103,7 +98,6 @@ export default defineStore(table, {
                     is_bench: team.IsBench || false
                 })
                 .eq('id', team.rowKey)
-                .eq('partition_key', team.partitionKey || config.partitionKey)
                 .select()
                 .single();
 

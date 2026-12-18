@@ -5,7 +5,6 @@ export default class Team {
       this.League = entity.League;
       this.Member = entity.Member;
       this.IsBench = entity.IsBench || false;
-      this.partitionKey = entity.partitionKey;
       this.etag = entity.etag;
     }
 
@@ -16,7 +15,6 @@ export default class Team {
             "League": this.League,
             "Member": this.Member,
             "IsBench": this.IsBench,
-            "partitionKey": this.partitionKey,
             "etag": this.etag
         };
     }

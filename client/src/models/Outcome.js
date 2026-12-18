@@ -5,7 +5,6 @@ export default class Outcome {
       this.Race = entity.Race;
       this.Points = entity.Points;
       this.Place = entity.Place;
-      this.partitionKey = entity.partitionKey;
       this.etag = entity.etag;
     }
   }

@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import Member from '../../models/Member';
-import config from '../../config';
 import supabase from '../supabase';
 
 const table = "Members";
@@ -9,7 +8,6 @@ const tableName = "members";
 function fromRow(row) {
     return new Member({
         rowKey: row.id,
-        partitionKey: row.partition_key,
         League: row.league,
         Email: row.email,
         TeamName: row.team_name,
@@ -40,8 +38,7 @@ export default defineStore(table, {
         async fillData() {
             const { data, error } = await supabase
                 .from(tableName)
-                .select('*')
-                .eq('partition_key', config.partitionKey);
+                .select('*');
 
             if (error) {
                 console.error(`${table} fillData failed:`, error);
@@ -55,7 +52,6 @@ export default defineStore(table, {
             const { data, error } = await supabase
                 .from(tableName)
                 .select('*')
-                .eq('partition_key', partition)
                 .eq('email', email);
 
             if (error) {
@@ -72,7 +68,6 @@ export default defineStore(table, {
             const { data, error } = await supabase
                 .from(tableName)
                 .insert({
-                    partition_key: config.partitionKey,
                     league: entity.League,
                     email: entity.Email,
                     team_name: entity.TeamName,
@@ -103,7 +98,6 @@ export default defineStore(table, {
                     is_admin: member.IsAdmin || false
                 })
                 .eq('id', member.rowKey)
-                .eq('partition_key', member.partitionKey || config.partitionKey)
                 .select()
                 .single();
 
@@ -125,8 +119,7 @@ export default defineStore(table, {
             const { error } = await supabase
                 .from(tableName)
                 .delete()
-                .eq('id', key)
-                .eq('partition_key', config.partitionKey);
+                .eq('id', key);
 
             if (error) {
                 console.error(`${table} remove failed:`, error);

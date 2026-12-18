@@ -6,7 +6,6 @@ export default class Member {
       this.TeamName = entity.TeamName;
       this.DraftPosition = entity.DraftPosition || null;
       this.IsAdmin = entity.IsAdmin || false;
-      this.partitionKey = entity.partitionKey;
       this.etag = entity.etag;
     }
 
@@ -18,7 +17,6 @@ export default class Member {
             "TeamName": this.TeamName,
             "DraftPosition": this.DraftPosition,
             "IsAdmin": this.IsAdmin,
-            "partitionKey": this.partitionKey,
             "etag": this.etag
         };
     }

@@ -4,7 +4,6 @@ export default class League {
       this.League = entity.League;
       this.Member = entity.Member;
       this.rowKey = entity.rowKey;
-      this.partitionKey = entity.partitionKey;
       this.etag = entity.etag;
       this.timestamp = entity.timestamp;
     }

@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import Result from '../../models/Result';
-import config from '../../config';
 import supabase from '../supabase';
 
 const table = "Results";
@@ -9,7 +8,6 @@ const tableName = "results";
 function fromRow(row) {
     return new Result({
         rowKey: row.id,
-        partitionKey: row.partition_key,
         Rider: row.rider,
         Race: row.race,
         League: row.league,
@@ -38,8 +36,7 @@ export default defineStore(table, {
         async fillData() {
             const { data, error } = await supabase
                 .from(tableName)
-                .select('*')
-                .eq('partition_key', config.partitionKey);
+                .select('*');
 
             if (error) {
                 console.error(`${table} fillData failed:`, error);
@@ -53,7 +50,6 @@ export default defineStore(table, {
             const { data, error } = await supabase
                 .from(tableName)
                 .select('*')
-                .eq('partition_key', partition)
                 .eq('league', league);
 
             if (error) {

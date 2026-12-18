@@ -96,7 +96,9 @@ export function useStorage() {
         for (let i = 0; i < members.length; i++) {
             let member = members[i];
             let league = await context.Leagues.getByLeagueId(partition, member.League);
-    
+
+            if (!league) continue;
+
             result.push({
                 TeamName: member.TeamName,
                 LeagueName: league.Name,

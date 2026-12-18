@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import Feed from '../../models/Feed';
-import config from '../../config';
 import supabase from '../supabase';
 
 const table = "Feeds";
@@ -9,7 +8,6 @@ const tableName = "feeds";
 function fromRow(row) {
     return new Feed({
         rowKey: row.id,
-        partitionKey: row.partition_key,
         timestamp: row.created_at,
         Action: row.action,
         League: row.league,
@@ -37,7 +35,6 @@ export default defineStore(table, {
             const { data, error } = await supabase
                 .from(tableName)
                 .insert({
-                    partition_key: config.partitionKey,
                     action: entity.Action,
                     league: entity.League,
                     member: entity.Member
@@ -58,8 +55,7 @@ export default defineStore(table, {
         async fillData() {
             const { data, error } = await supabase
                 .from(tableName)
-                .select('*')
-                .eq('partition_key', config.partitionKey);
+                .select('*');
 
             if (error) {
                 console.error(`${table} fillData failed:`, error);

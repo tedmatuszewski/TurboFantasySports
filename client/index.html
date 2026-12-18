@@ -4,9 +4,35 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="theme-color" content="#071a2d" />
     <meta name="google-adsense-account" content="ca-pub-1641621719114473">
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/turbo-icon.svg" />
+    <link rel="apple-touch-icon" href="/turbo-icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>Turbo Fantasy Sports</title>
+    <style>
+      html, body, #app {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .app-loading {
+        align-items: center;
+        background: #071a2d;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .app-loading img {
+        height: 128px;
+        width: 128px;
+      }
+    </style>
 
     <link
       rel="stylesheet"
@@ -25,7 +51,11 @@
       >
     </noscript>
 
-    <div id="app"></div>
+    <div id="app">
+      <div class="app-loading" aria-label="Loading Turbo Fantasy Sports">
+        <img src="/turbo-icon.svg" alt="Turbo Fantasy Sports" />
+      </div>
+    </div>
 
     <script
       src="https://code.jquery.com/jquery-3.2.1.slim.min.js"

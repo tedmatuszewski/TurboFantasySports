@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>Turbo Fantasy Sports</title>
+  <rect width="512" height="512" rx="112" fill="#071a2d"/>
+  <path fill="#43c59e" d="M88 92h336v88H304v240h-96V180H88z"/>
+  <path fill="#75e2b3" d="M88 92h336v28H88z"/>
+</svg>

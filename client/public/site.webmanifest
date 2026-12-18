@@ -1,0 +1,22 @@
+{
+  "name": "Turbo Fantasy Sports",
+  "short_name": "Turbo Fantasy",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071a2d",
+  "theme_color": "#071a2d",
+  "icons": [
+    {
+      "src": "/turbo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/turbo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

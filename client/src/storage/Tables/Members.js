@@ -5,11 +5,15 @@ import supabase from '../supabase';
 const table = "Members";
 const tableName = "members";
 
+function normalizeEmail(email) {
+    return email.trim().toLowerCase();
+}
+
 function fromRow(row) {
     return new Member({
         rowKey: row.id,
         League: row.league,
-        Email: row.email,
+        Email: normalizeEmail(row.email),
         TeamName: row.team_name,
         DraftPosition: row.draft_position,
         IsAdmin: row.is_admin
@@ -25,7 +29,7 @@ export default defineStore(table, {
             return (league) => state.data.filter(x => x.League === league);
         },
         getByLeagueAndEmail2: (state) => {
-            return (league, email) => state.data.find(x => x.League === league && x.Email === email);
+            return (league, email) => state.data.find(x => x.League === league && normalizeEmail(x.Email) === normalizeEmail(email));
         },
         getAll: (state) => {
             return state.data;
@@ -52,7 +56,7 @@ export default defineStore(table, {
             const { data, error } = await supabase
                 .from(tableName)
                 .select('*')
-                .eq('email', email);
+                .ilike('email', email.trim());
 
             if (error) {
                 console.error(`${table} getByEmailAndPartition failed:`, error);
@@ -69,7 +73,7 @@ export default defineStore(table, {
                 .from(tableName)
                 .insert({
                     league: entity.League,
-                    email: entity.Email,
+                    email: normalizeEmail(entity.Email),
                     team_name: entity.TeamName,
                     draft_position: entity.DraftPosition || null,
                     is_admin: entity.IsAdmin || false
@@ -92,7 +96,7 @@ export default defineStore(table, {
                 .from(tableName)
                 .update({
                     league: member.League,
-                    email: member.Email,
+                    email: normalizeEmail(member.Email),
                     team_name: member.TeamName,
                     draft_position: member.DraftPosition || null,
                     is_admin: member.IsAdmin || false

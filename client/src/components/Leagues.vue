@@ -54,13 +54,15 @@
   });
 
   function isMember(league) {
-    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value?.email);
+    const userEmail = user.value?.email?.trim().toLowerCase();
+    var member = members.value.find(m => m.League === league.rowKey && m.Email?.trim().toLowerCase() === userEmail);
 
     return member !== undefined;
   }
 
   function isAdmin(league) {
-    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value?.email && m.IsAdmin);
+    const userEmail = user.value?.email?.trim().toLowerCase();
+    var member = members.value.find(m => m.League === league.rowKey && m.Email?.trim().toLowerCase() === userEmail && m.IsAdmin);
 
     return member !== undefined;
   }

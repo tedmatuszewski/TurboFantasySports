@@ -158,7 +158,8 @@
   });
 
   const me = computed(() => {
-    return members.value.find(member => member.Email === user.value?.email);
+    const userEmail = user.value?.email?.trim().toLowerCase();
+    return members.value.find(member => member.Email?.trim().toLowerCase() === userEmail);
   });
 
   const colDefs = ref([

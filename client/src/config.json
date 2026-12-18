@@ -1,6 +1,6 @@
 {
     "racerxRiderLink": "https://racerxonline.com/rider/",
-    "partitionKey": "2",
+    "partitionKey": "3",
     "maxRiders": 4,
     "maxBench": 1,
     "racerx": "https://racerxonline.com",

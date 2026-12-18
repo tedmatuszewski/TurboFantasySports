@@ -37,24 +37,12 @@
     import { useStorage } from '../storage/StorageContext';
 
     const props = defineProps({
-        race: { type: String },
-        league: { type: String }
+        race: { type: String }
     });
 
     const storage = useStorage();
 
-    const leagueYear = computed(() => {
-        const league = props.league ? storage.Leagues.getSingle(props.league) : null;
-        return league?.Name?.match(/\b20\d{2}\b/)?.[0] ?? null;
-    });
-
-    const races = computed(() => {
-        if (!leagueYear.value) return storage.Races.data;
-
-        return storage.Races.data.filter(race =>
-            String(new Date(race.Date).getUTCFullYear()) === leagueYear.value
-        );
-    });
+    const races = computed(() => storage.Races.data);
 
     const initSlide = computed(() => {
         if (props.race !== undefined) {
@@ -62,10 +50,8 @@
             return index >= 0 ? index : 0;
         }
 
-        const index = races.value.findIndex(race => {
-            const upcomingRace = races.value.find(nextRace => new Date(nextRace.Date) > new Date());
-            return upcomingRace?.rowKey === race.rowKey;
-        });
+        const upcomingRace = races.value.find(race => new Date(race.Date) > new Date());
+        const index = races.value.findIndex(race => race.rowKey === upcomingRace?.rowKey);
 
         return index >= 0 ? index : 0;
     });

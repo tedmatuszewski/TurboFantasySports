@@ -32,7 +32,8 @@
 - **Legacy partition-key columns remain in the database** on non-partition tables (user declined physical column drops as irreversible); the app simply ignores them. Historical per-key distributions are no longer meaningful except for leagues/races.
 - **Active partition is user-decided via config, currently key 3 (2027).** The race store reads only the configured partition; the earlier year-from-league-name carousel filtering was removed at user request. Set the configured partition value when the season changes.
 - **Recurring bug: home page league list doesn't load on first open** (only appears after navigating away and back). Fix has been applied multiple times but keeps reverting when Bolt fails to save — re-apply on request.
-- **Roster ownership is via team records**: teams map league + member + rider; rider records hold only rider attributes (name, class). Older season copies created duplicate rider/team rows, so counts must derive from filtered team selections (dedup per rider), never by counting the full rider table. Riders should be used only for detail lookup of selected IDs. Roster limit is a configured value; points/bench/matchup logic ties to the filtered roster.
+- **Roster ownership is via team records**: teams map league + member + rider; rider records hold only rider attributes (name, class). Roster limit is a configured value; points/bench/matchup logic ties to the filtered roster.
+- **Riders table dedup (planned, pending implementation in build mode):** table had 598 rows = 299 riders × 2 identical copies differing only by a legacy "season" tag; uniqueness was id + season. Plan: delete one copy per pair (no real data loss), change uniqueness to **id alone**, drop obsolete "season" indexes on riders. App only reads riders, so no write-path breakage. Client-side roster dedup safety logic kept for now.
 - A plan to fix roster counting (250/450 summary counts, duplicate roster entries, duplicate available choices) was proposed but **not yet implemented**; no DB rows need changing.
 
 ## Open questions & assumptions
@@ -43,4 +44,5 @@
 - Unconfirmed whether the deployed site loads after the user pushes the deploy fix.
 - Unverified whether the dev-mode auth bypass works on next preview reload.
 - Whether the home-page league fix survives the next session is uncertain given repeated reverts.
+- Riders dedup: user asked to drop the legacy "season" tag with the deleted copy and whether to simplify client-side roster dedup — awaiting confirmation; plan not yet implemented.
 - Roster-count fix is planned but unapplied; unclear whether dedup should prefer a specific duplicate team row (e.g., latest season) or any single row per rider ID.

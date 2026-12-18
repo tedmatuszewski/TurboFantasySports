@@ -36,12 +36,13 @@
   import { ref } from "vue";
   import { useStorage } from '../storage/StorageContext';
   import { useAuth } from '../auth/useAuth';
-  import router from '../router/index.js';
+  import { useRouter } from 'vue-router';
   import Donate from "../components/Donate.vue";
 
   const leagueName = ref("");
   const leagueDescription = ref("");
   const storage = useStorage();
+  const router = useRouter();
   const { user } = useAuth();
 
   async function createNewLeague() {

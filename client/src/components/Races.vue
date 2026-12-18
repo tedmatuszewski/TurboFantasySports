@@ -47,13 +47,13 @@
     const initSlide = computed(() => {
         if (props.race !== undefined) {
             const index = races.value.findIndex(race => race.rowKey === props.race);
-            return index >= 0 ? index : 0;
+            return index >= 0 ? index + 1 : 1;
         }
 
         const upcomingRace = races.value.find(race => new Date(race.Date) > new Date());
         const index = races.value.findIndex(race => race.rowKey === upcomingRace?.rowKey);
 
-        return index >= 0 ? index : 0;
+        return index >= 0 ? index + 1 : 1;
     });
 
     function isNextUpcomingRace(race) {

@@ -76,13 +76,14 @@
     onMounted(async () => {
         member = storage.Members.getByLeagueAndEmail2(route.params.id, user.value.email);
         let team = storage.Teams.getByLeagueAndMember2(route.params.id, member.rowKey);
+        let uniqueTeam = Array.from(new Map(team.map(teamMember => [teamMember.Rider, teamMember])).values());
         let results = storage.Results.getByLeague2(route.params.id);
         let riders = storage.Riders.data;
-        let ids = team.map(t => t.Rider);
+        let ids = uniqueTeam.map(teamMember => teamMember.Rider);
         let totals = {};
-        let myRiders = riders.filter(rider => {
-            return ids.indexOf(rider.rowKey) !== -1;
-        });
+        let myRiders = ids
+            .map(riderId => riders.find(rider => rider.rowKey === riderId))
+            .filter(rider => rider !== undefined);
         
         results.forEach(r => {
             if(totals[r.Member] === undefined) {

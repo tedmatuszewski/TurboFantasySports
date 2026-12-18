@@ -12,7 +12,7 @@
 
 ## Visual design & UX direction
 
-- Standings UI includes a personal "place" heading; when no results exist yet, it should show a shared tie for first (e.g. "1st") rather than blank — users prefer a meaningful empty state over an empty indicator.
+- Standings UI includes a personal "place" heading; when no results exist yet, it shows a shared tie for first (e.g. "1st") rather than blank — prefer meaningful empty states over empty indicators.
 
 ## Decisions, constraints & rationale
 
@@ -22,20 +22,20 @@
 - Dev server uses **hash-based routing**; no routing config needed for static serving.
 - Dev-server start commands time out normally when the server keeps running — not an error.
 - **Vite upgraded from a 2021-era version to modern Vite** to fix a preview crash from blocked install scripts. Avoid dependencies requiring postinstall scripts.
-- Production build passes; only an informational bundle-size warning. No typecheck command is configured in this project.
+- Production build passes; only an informational bundle-size warning. No typecheck command is configured.
 - **Deployment via GitHub Actions** building only the `client` folder. **Supabase connection info is embedded in the client build as public fallback config** (anon-style values), with env vars as overrides for local builds. User must push to GitHub to redeploy.
 - Since preview is live dev output, code changes appear immediately — no rebuild needed for preview.
 - Recurring "slow load → white screen" diagnosed as dependency wipe mid-session breaking the module graph; not data-related.
 - **Auth is via Auth0**; logged-in user's email is read in leagues list, league pages, profile, draft, NavBar, manage-league. Auth credentials must live only in secure storage — never commit or store them in project files or memory.
 - **Local/preview auth bypass uses the Vite dev-mode flag, not a URL check** (a `localhost` check failed behind the preview proxy). Dev mode ⇒ automatic fake sign-in; production ⇒ real Auth0 flow. Bypass lives only in the auth wrapper; do not reintroduce per-component identity overrides (previously reverted as unreliable).
+- **Member email matching must be case-insensitive (approved plan):** a league manager once entered member emails with capital letters, breaking linkage at login and forcing manual lowercasing in the DB. Fix: normalize (trim + lowercase) emails on member save/edit; compare emails case-insensitively everywhere the signed-in email is used (home league list, league pages, team load, profile/league history, admin checks); tolerate legacy capitalized records. Never require manual DB email fixes again.
 - **Data model (user-defined, 2026+): partitions are season-scoped and apply ONLY to the leagues and races tables.** All other tables (members, teams, results, feeds, riders, outcomes, entries) are relative to a league and are filtered by league/race/rider — not by partition. The client was updated to follow this model; no rows were modified.
-- **Legacy partition-key columns remain in the database** on non-partition tables (user declined physical column drops as irreversible); the app simply ignores them. Historical per-key distributions are no longer meaningful except for leagues/races.
-- **Active partition is user-decided via config, currently key 3 (2027).** The race store reads only the configured partition; the earlier year-from-league-name carousel filtering was removed at user request. Set the configured partition value when the season changes.
-- **Recurring bug: home page league list doesn't load on first open** (only appears after navigating away and back). Fix has been applied multiple times but keeps reverting when Bolt fails to save — re-apply on request.
+- **Legacy partition-key columns remain in the database** on non-partition tables (user declined physical column drops as irreversible); the app simply ignores them.
+- **Active partition is user-decided via config, currently key 3 (2027).** The race store reads only the configured partition; the earlier year-from-league-name carousel filtering was removed at user request.
+- **Recurring bug: home page league list doesn't load on first open** (only after navigating away and back). Fix applied multiple times but keeps reverting when Bolt fails to save — re-apply on request.
 - **Roster ownership is via team records**: teams map league + member + rider; rider records hold only rider attributes (name, class). Roster limit is a configured value; points/bench/matchup logic ties to the filtered roster.
-- **Riders table dedup: COMPLETED.** Duplicated rows (598 → 299) deleted; uniqueness now enforced on rider id alone. Legacy "season" column remains physically but is unused; no real data lost. Client-side roster dedup safety logic retained.
-- Roster-count fix and draft available-rider list now work correctly off the clean one-row-per-rider catalog; no DB rows needed changing.
-- **Standings with no results: FIXED.** Personal rank heading was blank because it was computed only from result rows. Rank now includes all league members seeded at zero points and treats an all-zero standings list as a shared first-place tie.
+- **Riders table dedup: COMPLETED.** Duplicated rows (598 → 299) deleted; uniqueness now enforced on rider id alone. Legacy "season" column remains physically but is unused; client-side roster dedup safety logic retained.
+- **Standings with no results: FIXED.** Rank includes all league members seeded at zero points; an all-zero standings list is treated as a shared first-place tie.
 
 ## Open questions & assumptions
 
@@ -46,3 +46,4 @@
 - Unverified whether the dev-mode auth bypass works on next preview reload.
 - Whether the home-page league fix survives the next session is uncertain given repeated reverts.
 - Whether to simplify/remove the now-redundant client-side roster dedup safety logic — not yet requested.
+- Case-insensitive email fix not yet implemented (plan approved); verify member linking works with capitalized input once built.

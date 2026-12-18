@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <races :race="race.rowKey"></races>
+    <races :race="race.rowKey" :league="route.params.id"></races>
     
     <div class="row">
       <div class="col-md-6" v-for="(table, i) in tables">

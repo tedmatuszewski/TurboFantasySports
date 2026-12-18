@@ -30,29 +30,49 @@
 
 <script setup>
     // https://antoniandre.github.io/vueper-slides/?ref=madewithvuejs.com
-    import { defineProps } from 'vue';
+    import { computed, defineProps } from 'vue';
     import { VueperSlides, VueperSlide } from 'vueperslides'
     import 'vueperslides/dist/vueperslides.css'
     import config from '../config.json';
     import { useStorage } from '../storage/StorageContext';
 
     const props = defineProps({
-        race: { type: String }
+        race: { type: String },
+        league: { type: String }
     });
 
-    let storage = useStorage();
-    let races = storage.Races.data;
-    let initSlide = storage.Races.getNextUpcomingRaceIndex();
+    const storage = useStorage();
 
-    if(props.race !== undefined) {
-        let race = races.find(r => r.rowKey === props.race);
-        let index = races.indexOf(race);
+    const leagueYear = computed(() => {
+        const league = props.league ? storage.Leagues.getSingle(props.league) : null;
+        return league?.Name?.match(/\b20\d{2}\b/)?.[0] ?? null;
+    });
 
-        initSlide = index;
-    }
+    const races = computed(() => {
+        if (!leagueYear.value) return storage.Races.data;
+
+        return storage.Races.data.filter(race =>
+            String(new Date(race.Date).getUTCFullYear()) === leagueYear.value
+        );
+    });
+
+    const initSlide = computed(() => {
+        if (props.race !== undefined) {
+            const index = races.value.findIndex(race => race.rowKey === props.race);
+            return index >= 0 ? index : 0;
+        }
+
+        const index = races.value.findIndex(race => {
+            const upcomingRace = races.value.find(nextRace => new Date(nextRace.Date) > new Date());
+            return upcomingRace?.rowKey === race.rowKey;
+        });
+
+        return index >= 0 ? index : 0;
+    });
 
     function isNextUpcomingRace(race) {
-        return storage.Races.isNextUpcomingRace(race);
+        const upcomingRace = races.value.find(nextRace => new Date(nextRace.Date) > new Date());
+        return upcomingRace?.rowKey === race.rowKey;
     }
 
     function formatDate(dateString) {

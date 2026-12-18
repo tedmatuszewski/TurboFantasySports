@@ -1,7 +1,7 @@
 <template>
   <div class="container my-5">
     <h3>Races</h3>
-    <races></races>
+    <races :league="route.params.id"></races>
 
     <div class="alert alert-danger" role="alert" v-if="league.DraftComplete != true">
       The draft for your league has not yet taken place. Once the draft is complete, you will be able to manage your riders for the season.

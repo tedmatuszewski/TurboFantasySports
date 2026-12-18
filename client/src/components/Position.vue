@@ -81,6 +81,9 @@
         let riders = storage.Riders.data;
         let ids = uniqueTeam.map(teamMember => teamMember.Rider);
         let totals = {};
+        storage.Members.getByLeague2(route.params.id).forEach(leagueMember => {
+            totals[leagueMember.rowKey] = 0;
+        });
         let myRiders = ids
             .map(riderId => riders.find(rider => rider.rowKey === riderId))
             .filter(rider => rider !== undefined);
@@ -97,7 +100,8 @@
             .map(([member, points]) => ({ member, points }))
             .sort((a, b) => b.points - a.points);
             
-        place.value = standings.findIndex(s => s.member === member.rowKey);
+        const allMembersHaveZeroPoints = standings.length > 0 && standings.every(standing => standing.points === 0);
+        place.value = allMembersHaveZeroPoints ? 0 : standings.findIndex(s => s.member === member.rowKey);
         totalPoints.value = results.filter(r => r.Member === member.rowKey).reduce((acc, result) => acc + result.Points, 0);
         numOf250Riders.value = myRiders.filter(t => t.Class.indexOf("250") !== -1).length;
         numOf450Riders.value = myRiders.filter(t => t.Class.indexOf("450") !== -1).length;

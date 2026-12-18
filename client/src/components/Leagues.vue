@@ -34,22 +34,15 @@
 </template>
 
 <script setup>
-  import { ref,onMounted,computed,watch } from "vue";
+  import { computed } from "vue";
   import { useStorage } from "../storage/StorageContext";
   import { useAuth } from "../auth/useAuth";
-  
+
   const { isAuthenticated, user } = useAuth();
   const storage = useStorage();
-  
-  let leagues = ref([]);
-  let members = ref([]);
 
-  onMounted(async () => {
-    if(isAuthenticated.value) {
-      members.value =  storage.Members.data;
-      leagues.value =  storage.Leagues.data;
-    }
-  });
+  const leagues = computed(() => (isAuthenticated.value ? storage.Leagues.data : []));
+  const members = computed(() => (isAuthenticated.value ? storage.Members.data : []));
 
   const leaguePairs = computed(() => {
     if (!leagues.value) return [];
@@ -61,13 +54,13 @@
   });
 
   function isMember(league) {
-    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value.email);
+    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value?.email);
 
     return member !== undefined;
   }
 
   function isAdmin(league) {
-    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value.email && m.IsAdmin);
+    var member = members.value.find(m => m.League === league.rowKey && m.Email === user.value?.email && m.IsAdmin);
 
     return member !== undefined;
   }
